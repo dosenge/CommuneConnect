@@ -305,3 +305,580 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+/* =========================================
+   GESTION DES DOCUMENTS
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchDocument');
+    const statusFilter = document.getElementById('filterDocumentStatus');
+    const resetButton = document.getElementById('resetDocumentFilters');
+    const documentsTable = document.getElementById('documentsTable');
+    const documentsCount = document.getElementById('documentsCount');
+    const emptyMessage = document.getElementById('noDocumentsResult');
+
+    // Vérifier que nous sommes sur la page des documents
+    if (!documentsTable) return;
+
+    const rows = Array.from(documentsTable.querySelectorAll('tbody tr'));
+
+    // Fonction de recherche et de filtrage
+    function filterDocuments() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedStatus = statusFilter.value;
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+            const rowText = row.textContent.toLowerCase();
+            const rowStatus = row.dataset.status;
+
+            const matchesSearch = rowText.includes(searchValue);
+
+            const matchesStatus =
+                selectedStatus === '' || rowStatus === selectedStatus;
+
+            const isVisible = matchesSearch && matchesStatus;
+
+            row.style.display = isVisible ? '' : 'none';
+
+            if (isVisible) {
+                visibleCount++;
+            }
+        });
+
+        documentsCount.textContent = visibleCount;
+
+        emptyMessage.hidden = visibleCount !== 0;
+    }
+
+    // Recherche
+    searchInput.addEventListener('input', filterDocuments);
+
+    // Filtrage par statut
+    statusFilter.addEventListener('change', filterDocuments);
+
+    // Réinitialisation
+    resetButton.addEventListener('click', function () {
+        searchInput.value = '';
+        statusFilter.value = '';
+
+        filterDocuments();
+    });
+
+    // Affichage initial
+    filterDocuments();
+});
+
+/* =========================================
+   AJOUT ET MODIFICATION DES DOCUMENTS
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const addButton = document.querySelector('.add-document-button');
+    const table = document.getElementById('documentsTable');
+
+    if (!table || !addButton) return;
+
+    const tbody = table.querySelector('tbody');
+
+    // Création de la fenêtre
+    function openDocumentModal(row = null) {
+        const isEditing = row !== null;
+
+        const reference = isEditing ? row.cells[0].textContent : '';
+
+        const name = isEditing ? row.cells[1].textContent : '';
+
+        const category = isEditing ? row.cells[2].textContent : '';
+
+        const fee = isEditing
+            ? row.cells[3].textContent.replace(/\s/g, '')
+            : '';
+
+        const status = isEditing ? row.dataset.status : 'actif';
+
+        const modal = document.createElement('div');
+        modal.className = 'document-modal';
+
+        modal.innerHTML = `
+            <div class="document-modal-content">
+
+                <h2>${isEditing ? 'Modifier le document' : 'Ajouter un document'}</h2>
+
+                <form id="documentForm">
+
+                    <label>
+                        Nom du document
+                        <input type="text" id="documentName"
+                        value="${name}" required>
+                    </label>
+
+                    <label>
+                        Catégorie
+                        <input type="text" id="documentCategory"
+                        value="${category}" required>
+                    </label>
+
+                    <label>
+                        Frais (FC)
+                        <input type="number" id="documentFee"
+                        value="${fee}" min="0" required>
+                    </label>
+
+                    <label>
+                        Statut
+                        <select id="documentStatus">
+                            <option value="actif"
+                                ${status === 'actif' ? 'selected' : ''}>
+                                Actif
+                            </option>
+
+                            <option value="desactive"
+                                ${status === 'desactive' ? 'selected' : ''}>
+                                Désactivé
+                            </option>
+                        </select>
+                    </label>
+
+                    <div class="document-modal-actions">
+
+                        <button type="submit" class="document-save-button">
+                            Enregistrer
+                        </button>
+
+                        <button type="button" class="document-cancel-button">
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        // Fermer la fenêtre
+        modal
+            .querySelector('.document-cancel-button')
+            .addEventListener('click', function () {
+                modal.remove();
+            });
+
+        // Enregistrer
+        modal
+            .querySelector('#documentForm')
+            .addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const newName = modal
+                    .querySelector('#documentName')
+                    .value.trim();
+                const newCategory = modal
+                    .querySelector('#documentCategory')
+                    .value.trim();
+                const newFee = Number(
+                    modal.querySelector('#documentFee').value
+                );
+                const newStatus = modal.querySelector('#documentStatus').value;
+
+                if (
+                    !newName ||
+                    !newCategory ||
+                    !Number.isFinite(newFee) ||
+                    newFee < 0
+                ) {
+                    alert('Veuillez vérifier les informations saisies.');
+                    return;
+                }
+
+                const formattedFee = newFee.toLocaleString('fr-FR');
+
+                if (isEditing) {
+                    row.cells[1].textContent = newName;
+                    row.cells[2].textContent = newCategory;
+                    row.cells[3].textContent = formattedFee;
+
+                    row.dataset.status = newStatus;
+
+                    row.cells[4].innerHTML = `
+                        <span class="status-badge ${
+                            newStatus === 'actif'
+                                ? 'status-active'
+                                : 'status-suspended'
+                        }">
+                            ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
+                        </span>
+                    `;
+                } else {
+                    const newReference = 'DOC-' + String(Date.now()).slice(-6);
+
+                    const newRow = document.createElement('tr');
+
+                    newRow.dataset.status = newStatus;
+
+                    newRow.innerHTML = `
+                        <td>${newReference}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <span class="status-badge ${
+                                newStatus === 'actif'
+                                    ? 'status-active'
+                                    : 'status-suspended'
+                            }">
+                                ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="document-edit-button">
+                                Modifier
+                            </button>
+                        </td>
+                    `;
+
+                    newRow.cells[1].textContent = newName;
+                    newRow.cells[2].textContent = newCategory;
+                    newRow.cells[3].textContent = formattedFee;
+
+                    tbody.appendChild(newRow);
+                }
+
+                modal.remove();
+
+                // Actualiser la recherche et les filtres
+                const searchInput = document.getElementById('searchDocument');
+
+                if (searchInput) {
+                    searchInput.dispatchEvent(new Event('input'));
+                }
+
+                alert(
+                    isEditing
+                        ? 'Document modifié avec succès.'
+                        : 'Document ajouté avec succès.'
+                );
+            });
+    }
+
+    // Ajouter un document
+    addButton.addEventListener('click', function () {
+        openDocumentModal();
+    });
+
+    // Modifier un document
+    tbody.addEventListener('click', function (event) {
+        const button = event.target.closest('.document-edit-button');
+
+        if (!button) return;
+
+        const row = button.closest('tr');
+
+        openDocumentModal(row);
+    });
+});
+
+/* =========================================
+   PARAMETRES ADMINISTRATEUR
+========================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Informations de la plateforme
+
+    const platformForm = document.getElementById('platformSettingsForm');
+
+    if (platformForm) {
+        platformForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const platformName = document
+                .getElementById('platformName')
+                .value.trim();
+
+            const platformEmail = document
+                .getElementById('platformEmail')
+                .value.trim();
+
+            if (!platformName || !platformEmail) {
+                alert('Veuillez remplir les champs obligatoires.');
+                return;
+            }
+
+            alert('Les informations de la plateforme ont été mises à jour.');
+        });
+    }
+
+    // 2. Informations du compte administrateur
+
+    const accountForm = document.getElementById('adminAccountForm');
+
+    if (accountForm) {
+        accountForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const adminName = document.getElementById('adminName').value.trim();
+
+            const adminEmail = document
+                .getElementById('adminEmail')
+                .value.trim();
+
+            if (!adminName || !adminEmail) {
+                alert('Veuillez remplir tous les champs.');
+                return;
+            }
+
+            alert(
+                'Les informations du compte administrateur ont été mises à jour.'
+            );
+        });
+    }
+
+    // 3. Modification du mot de passe
+
+    const passwordForm = document.getElementById('adminPasswordForm');
+
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const currentPassword =
+                document.getElementById('currentPassword').value;
+
+            const newPassword = document.getElementById('newPassword').value;
+
+            const confirmPassword =
+                document.getElementById('confirmPassword').value;
+
+            if (
+                currentPassword.trim() === '' ||
+                newPassword.trim() === '' ||
+                confirmPassword.trim() === ''
+            ) {
+                alert('Veuillez remplir tous les champs.');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                alert(
+                    'Le nouveau mot de passe doit contenir au moins 8 caractères.'
+                );
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('Les deux nouveaux mots de passe ne correspondent pas.');
+                return;
+            }
+
+            if (currentPassword === newPassword) {
+                alert(
+                    "Le nouveau mot de passe doit être différent de l'ancien."
+                );
+                return;
+            }
+
+            alert(
+                'Vérification réussie. La modification réelle du mot de passe nécessite une connexion à la base de données.'
+            );
+
+            passwordForm.reset();
+        });
+    }
+});
+
+/* =========================================
+   COMMUNECONNECT
+   GESTION DES PARAMETRES ADMINISTRATEUR
+========================================= */
+
+/* =========================================
+   1. AFFICHAGE DES MESSAGES
+========================================= */
+
+function afficherMessage(formulaire, message, type) {
+    let ancienMessage = formulaire.querySelector('.form-message');
+
+    if (ancienMessage) {
+        ancienMessage.remove();
+    }
+
+    let messageElement = document.createElement('div');
+
+    messageElement.className = 'form-message';
+    messageElement.textContent = message;
+
+    messageElement.style.padding = '12px';
+    messageElement.style.marginTop = '15px';
+    messageElement.style.borderRadius = '8px';
+    messageElement.style.fontSize = '14px';
+
+    if (type === 'success') {
+        messageElement.style.background = '#dcfce7';
+        messageElement.style.color = '#166534';
+    } else {
+        messageElement.style.background = '#fee2e2';
+        messageElement.style.color = '#991b1b';
+    }
+
+    formulaire.appendChild(messageElement);
+}
+
+/* =========================================
+   2. INFORMATIONS DE LA PLATEFORME
+========================================= */
+
+const platformForm = document.getElementById('platformSettingsForm');
+
+if (platformForm) {
+    const platformName = document.getElementById('platformName');
+    const platformDescription = document.getElementById('platformDescription');
+    const platformEmail = document.getElementById('platformEmail');
+    const platformPhone = document.getElementById('platformPhone');
+
+    // Charger les informations enregistrées
+
+    const savedPlatform = JSON.parse(
+        localStorage.getItem('communeConnectPlatform')
+    );
+
+    if (savedPlatform) {
+        platformName.value = savedPlatform.name || '';
+        platformDescription.value = savedPlatform.description || '';
+        platformEmail.value = savedPlatform.email || '';
+        platformPhone.value = savedPlatform.phone || '';
+    }
+
+    // Enregistrer les modifications
+
+    platformForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!platformForm.checkValidity()) {
+            platformForm.reportValidity();
+            return;
+        }
+
+        const platformData = {
+            name: platformName.value.trim(),
+            description: platformDescription.value.trim(),
+            email: platformEmail.value.trim(),
+            phone: platformPhone.value.trim(),
+        };
+
+        localStorage.setItem(
+            'communeConnectPlatform',
+            JSON.stringify(platformData)
+        );
+
+        afficherMessage(
+            platformForm,
+            'Les informations de la plateforme ont été enregistrées avec succès !',
+            'success'
+        );
+    });
+}
+
+/* =========================================
+   3. COMPTE ADMINISTRATEUR
+========================================= */
+
+const adminAccountForm = document.getElementById('adminAccountForm');
+
+if (adminAccountForm) {
+    const adminName = document.getElementById('adminName');
+    const adminEmail = document.getElementById('adminEmail');
+
+    // Charger les informations enregistrées
+
+    const savedAdmin = JSON.parse(localStorage.getItem('communeConnectAdmin'));
+
+    if (savedAdmin) {
+        adminName.value = savedAdmin.name || '';
+        adminEmail.value = savedAdmin.email || '';
+    }
+
+    // Modifier le compte
+
+    adminAccountForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!adminAccountForm.checkValidity()) {
+            adminAccountForm.reportValidity();
+            return;
+        }
+
+        const adminData = {
+            name: adminName.value.trim(),
+            email: adminEmail.value.trim(),
+        };
+
+        localStorage.setItem('communeConnectAdmin', JSON.stringify(adminData));
+
+        afficherMessage(
+            adminAccountForm,
+            'Le compte administrateur a été mis à jour avec succès !',
+            'success'
+        );
+    });
+}
+
+/* =========================================
+   4. SECURITE - MOT DE PASSE
+========================================= */
+
+const passwordForm = document.getElementById('adminPasswordForm');
+
+if (passwordForm) {
+    const currentPassword = document.getElementById('currentPassword');
+    const newPassword = document.getElementById('newPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+
+    passwordForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!passwordForm.checkValidity()) {
+            passwordForm.reportValidity();
+            return;
+        }
+
+        // Vérifier la longueur du nouveau mot de passe
+
+        if (newPassword.value.length < 8) {
+            afficherMessage(
+                passwordForm,
+                'Le nouveau mot de passe doit contenir au moins 8 caractères.',
+                'error'
+            );
+
+            return;
+        }
+
+        // Vérifier la confirmation
+
+        if (newPassword.value !== confirmPassword.value) {
+            afficherMessage(
+                passwordForm,
+                'Les deux nouveaux mots de passe ne correspondent pas.',
+                'error'
+            );
+
+            return;
+        }
+
+        // Simulation en attendant le backend PHP
+
+        afficherMessage(
+            passwordForm,
+            'Les vérifications sont réussies. Le changement définitif du mot de passe sera activé avec PHP et MySQL.',
+            'success'
+        );
+
+        // Vider les champs
+
+        passwordForm.reset();
+    });
+}

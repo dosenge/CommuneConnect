@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Gestion des citoyens | CommuneConnect</title>
+
+        <link rel="stylesheet" href="../../css/style.css" />
+        <link rel="stylesheet" href="../../css/pages/admin.css" />
+    </head>
+
+    <body class="admin-page">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <div class="admin-logo-icon">CC</div>
+
+                <div class="admin-logo-text">
+                    <h2>CommuneConnect</h2>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <nav class="admin-navigation">
+                <p class="admin-nav-title">MENU PRINCIPAL</p>
+
+                <a href="tableau-de-bord.html" class="admin-nav-link">
+                    <span>🏠</span>
+                    <span>Tableau de bord</span>
+                </a>
+
+                <a href="demandes.html" class="admin-nav-link">
+                    <span>📋</span>
+                    <span>Gestion des demandes</span>
+                </a>
+
+                <a href="citoyens.html" class="admin-nav-link active">
+                    <span>👥</span>
+                    <span>Citoyens</span>
+                </a>
+
+                <a href="documents.html" class="admin-nav-link">
+                    <span>📄</span>
+                    <span>Documents administratifs</span>
+                </a>
+
+                <p class="admin-nav-title">AUTRES</p>
+
+                <a href="parametres.html" class="admin-nav-link">
+                    <span>⚙️</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <div class="admin-user">
+                    <div class="admin-user-avatar">AD</div>
+
+                    <div class="admin-user-info">
+                        <strong>Administrateur</strong>
+                        <span>Admin communal</span>
+                    </div>
+                </div>
+
+                <a href="../../index.html" class="admin-logout">
+                    <span>🚪</span>
+                    Déconnexion
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="admin-main">
+            <!-- HEADER -->
+            <header class="admin-header">
+                <div class="admin-header-left">
+                    <button class="admin-menu-button" id="adminMenuButton">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Gestion des citoyens</h1>
+                        <p>
+                            Consultez les citoyens inscrits sur CommuneConnect.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="admin-header-right">
+                    <button class="admin-notification-button">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="admin-header-profile">
+                        <div class="admin-user-avatar">AD</div>
+
+                        <div>
+                            <strong>Administrateur</strong>
+                            <span>Administration communale</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENU -->
+            <section class="admin-content">
+                <!-- INTRODUCTION -->
+                <div class="admin-welcome">
+                    <div>
+                        <h2>Liste des citoyens 👥</h2>
+
+                        <p>
+                            Retrouvez les informations des citoyens inscrits sur
+                            la plateforme.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STATISTIQUES -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon blue">👥</div>
+
+                        <div class="admin-stat-info">
+                            <p>Total des citoyens</p>
+                            <h3>156</h3>
+                            <span>Comptes enregistrés</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon green">✅</div>
+
+                        <div class="admin-stat-info">
+                            <p>Comptes actifs</p>
+                            <h3>148</h3>
+                            <span>Citoyens actifs</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon orange">🆕</div>
+
+                        <div class="admin-stat-info">
+                            <p>Inscrits récemment</p>
+                            <h3>8</h3>
+                            <span>Cette semaine</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon red">📋</div>
+
+                        <div class="admin-stat-info">
+                            <p>Total des demandes</p>
+                            <h3>248</h3>
+                            <span>Demandes déposées</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECHERCHE ET FILTRES -->
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <div>
+                            <h2>Rechercher un citoyen</h2>
+
+                            <p>
+                                Recherchez par nom, téléphone ou adresse e-mail.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="admin-filters">
+                        <div class="admin-search-box">
+                            <span>🔍</span>
+
+                            <input
+                                type="search"
+                                id="searchCitoyen"
+                                placeholder="Nom, téléphone ou e-mail..."
+                            />
+                        </div>
+
+                        <select id="filterCommune" class="admin-filter-select">
+                            <option value="">Toutes les communes</option>
+                            <option value="Gombe">Gombe</option>
+                            <option value="Ngaliema">Ngaliema</option>
+                            <option value="Limete">Limete</option>
+                            <option value="Kintambo">Kintambo</option>
+                            <option value="Kinshasa">Kinshasa</option>
+                            <option value="Lemba">Lemba</option>
+                            <option value="Matete">Matete</option>
+                            <option value="Bandalungwa">Bandalungwa</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            id="resetCitoyensFilters"
+                            class="admin-reset-button"
+                        >
+                            Réinitialiser
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLEAU -->
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <div>
+                            <h2>Citoyens enregistrés</h2>
+
+                            <p>
+                                <span id="citoyensCount">8</span>
+                                citoyens affichés
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table" id="citoyensTable">
+                            <thead>
+                                <tr>
+                                    <th>Citoyen</th>
+                                    <th>Téléphone</th>
+                                    <th>E-mail</th>
+                                    <th>Commune</th>
+                                    <th>Demandes</th>
+                                    <th>Date d'inscription</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr data-commune="Gombe">
+                                    <td>
+                                        <strong>Jean Mukendi</strong>
+                                    </td>
+
+                                    <td>+243 812 345 678</td>
+
+                                    <td>jean.mukendi@email.com</td>
+
+                                    <td>Gombe</td>
+
+                                    <td>4</td>
+
+                                    <td>10/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Ngaliema">
+                                    <td>
+                                        <strong>Marie Kabeya</strong>
+                                    </td>
+
+                                    <td>+243 815 222 333</td>
+
+                                    <td>marie.kabeya@email.com</td>
+
+                                    <td>Ngaliema</td>
+
+                                    <td>3</td>
+
+                                    <td>08/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Limete">
+                                    <td>
+                                        <strong>Paul Tshibanda</strong>
+                                    </td>
+
+                                    <td>+243 819 444 555</td>
+
+                                    <td>paul.tshibanda@email.com</td>
+
+                                    <td>Limete</td>
+
+                                    <td>2</td>
+
+                                    <td>06/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Kintambo">
+                                    <td>
+                                        <strong>Sarah Nsimba</strong>
+                                    </td>
+
+                                    <td>+243 810 555 666</td>
+
+                                    <td>sarah.nsimba@email.com</td>
+
+                                    <td>Kintambo</td>
+
+                                    <td>5</td>
+
+                                    <td>05/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Kinshasa">
+                                    <td>
+                                        <strong>David Ilunga</strong>
+                                    </td>
+
+                                    <td>+243 817 777 888</td>
+
+                                    <td>david.ilunga@email.com</td>
+
+                                    <td>Kinshasa</td>
+
+                                    <td>1</td>
+
+                                    <td>03/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Lemba">
+                                    <td>
+                                        <strong>Grace Mbuyi</strong>
+                                    </td>
+
+                                    <td>+243 814 888 999</td>
+
+                                    <td>grace.mbuyi@email.com</td>
+
+                                    <td>Lemba</td>
+
+                                    <td>6</td>
+
+                                    <td>01/11/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Matete">
+                                    <td>
+                                        <strong>Patrick Kalala</strong>
+                                    </td>
+
+                                    <td>+243 820 111 222</td>
+
+                                    <td>patrick.kalala@email.com</td>
+
+                                    <td>Matete</td>
+
+                                    <td>2</td>
+
+                                    <td>28/10/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr data-commune="Bandalungwa">
+                                    <td>
+                                        <strong>Esther Lumbu</strong>
+                                    </td>
+
+                                    <td>+243 821 333 444</td>
+
+                                    <td>esther.lumbu@email.com</td>
+
+                                    <td>Bandalungwa</td>
+
+                                    <td>3</td>
+
+                                    <td>25/10/2026</td>
+
+                                    <td>
+                                        <button
+                                            class="admin-action-button citoyen-view-button"
+                                            type="button"
+                                        >
+                                            Voir
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- AUCUN RESULTAT -->
+                        <div
+                            id="noCitoyensResult"
+                            class="admin-empty-state"
+                            hidden
+                        >
+                            <div>🔍</div>
+
+                            <h3>Aucun citoyen trouvé</h3>
+
+                            <p>
+                                Essayez de modifier votre recherche ou vos
+                                filtres.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="../../js/admin.js"></script>
+    </body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Paramètres | CommuneConnect</title>
+
+        <link rel="stylesheet" href="../../css/main.css" />
+        <link rel="stylesheet" href="../../css/pages/admin.css" />
+    </head>
+
+    <body>
+        <div class="admin-layout">
+            <!-- BARRE LATERALE -->
+            <aside class="admin-sidebar">
+                <!-- LOGO -->
+                <div class="admin-logo">
+                    <div class="admin-logo-icon">CC</div>
+
+                    <div class="admin-logo-text">
+                        <h2>CommuneConnect</h2>
+                        <span>Administration</span>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION -->
+                <nav class="admin-navigation">
+                    <p class="admin-nav-title">MENU PRINCIPAL</p>
+
+                    <a href="tableau-de-bord.html" class="admin-nav-link">
+                        <span>▦</span>
+                        <span>Tableau de bord</span>
+                    </a>
+
+                    <a href="demandes.html" class="admin-nav-link">
+                        <span>▤</span>
+                        <span>Demandes</span>
+                    </a>
+
+                    <a href="citoyens.html" class="admin-nav-link">
+                        <span>♙</span>
+                        <span>Citoyens</span>
+                    </a>
+
+                    <a href="document.html" class="admin-nav-link">
+                        <span>▧</span>
+                        <span>Documents</span>
+                    </a>
+
+                    <a href="parametres.html" class="admin-nav-link active">
+                        <span>⚙</span>
+                        <span>Paramètres</span>
+                    </a>
+                </nav>
+
+                <!-- BAS DU MENU -->
+                <div class="admin-sidebar-bottom">
+                    <a href="../../index.html" class="admin-logout">
+                        <span>↪</span>
+                        <span>Déconnexion</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- CONTENU PRINCIPAL -->
+            <main class="admin-main">
+                <header class="admin-header">
+                    <div>
+                        <h1>Paramètres</h1>
+                        <p>Configurez les informations de CommuneConnect.</p>
+                    </div>
+                </header>
+
+                <section class="admin-content">
+                    <!-- INFORMATIONS DE LA PLATEFORME -->
+                    <div class="settings-card">
+                        <div class="settings-card-heading">
+                            <h2>Informations de la plateforme</h2>
+                            <p>Informations générales de CommuneConnect.</p>
+                        </div>
+
+                        <form id="platformSettingsForm">
+                            <div class="settings-form-group">
+                                <label for="platformName">
+                                    Nom de la plateforme
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="platformName"
+                                    value="CommuneConnect"
+                                    required
+                                />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="platformDescription">
+                                    Description
+                                </label>
+
+                                <textarea id="platformDescription" rows="4">
+Plateforme numérique de gestion des services administratifs des communes de Kinshasa.</textarea
+                                >
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="platformEmail">
+                                    Adresse e-mail officielle
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="platformEmail"
+                                    value="contact@communeconnect.cd"
+                                    required
+                                />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="platformPhone"> Téléphone </label>
+
+                                <input
+                                    type="tel"
+                                    id="platformPhone"
+                                    value="+243 000 000 000"
+                                />
+                            </div>
+
+                            <button type="submit" class="settings-save-button">
+                                Enregistrer les informations
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- GESTION DES COMMUNES -->
+                    <div class="settings-card">
+                        <div class="settings-card-heading">
+                            <h2>Gestion des communes</h2>
+                            <p>Communes couvertes par la plateforme.</p>
+                        </div>
+
+                        <div class="communes-list">
+                            <div class="commune-item">
+                                <span>Gombe</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+
+                            <div class="commune-item">
+                                <span>Kinshasa</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+
+                            <div class="commune-item">
+                                <span>Barumbu</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+
+                            <div class="commune-item">
+                                <span>Lingwala</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+
+                            <div class="commune-item">
+                                <span>Kintambo</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+
+                            <div class="commune-item">
+                                <span>Ngaliema</span>
+                                <span class="commune-status">Disponible</span>
+                            </div>
+                        </div>
+
+                        <p class="settings-note">
+                            Liste illustrative : la plateforme a vocation à
+                            couvrir les 24 communes de Kinshasa.
+                        </p>
+                    </div>
+
+                    <!-- COMPTE ADMINISTRATEUR -->
+                    <div class="settings-card">
+                        <div class="settings-card-heading">
+                            <h2>Compte administrateur</h2>
+                            <p>Informations du compte actuellement connecté.</p>
+                        </div>
+
+                        <form id="adminAccountForm">
+                            <div class="settings-form-group">
+                                <label for="adminName">Nom complet</label>
+
+                                <input
+                                    type="text"
+                                    id="adminName"
+                                    value="Administrateur principal"
+                                    required
+                                />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="adminEmail">Adresse e-mail</label>
+
+                                <input
+                                    type="email"
+                                    id="adminEmail"
+                                    value="admin@communeconnect.cd"
+                                    required
+                                />
+                            </div>
+
+                            <button type="submit" class="settings-save-button">
+                                Mettre à jour le compte
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- SECURITE -->
+                    <div class="settings-card">
+                        <div class="settings-card-heading">
+                            <h2>Sécurité</h2>
+                            <p>Modification du mot de passe administrateur.</p>
+                        </div>
+
+                        <form id="adminPasswordForm">
+                            <div class="settings-form-group">
+                                <label for="currentPassword">
+                                    Mot de passe actuel
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="currentPassword"
+                                    placeholder="Saisissez le mot de passe actuel"
+                                    required
+                                />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="newPassword">
+                                    Nouveau mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="newPassword"
+                                    placeholder="Saisissez le nouveau mot de passe"
+                                    minlength="8"
+                                    required
+                                />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="confirmPassword">
+                                    Confirmer le nouveau mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Confirmez le nouveau mot de passe"
+                                    minlength="8"
+                                    required
+                                />
+                            </div>
+
+                            <button type="submit" class="settings-save-button">
+                                Modifier le mot de passe
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="../../js/admin.js"></script>
+    </body>
+</html>
