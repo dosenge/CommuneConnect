@@ -35,7 +35,8 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark);
+    background-color: white;
+    color: black;
 }
 
 .btn-outline {
@@ -45,7 +46,8 @@ body {
 }
 
 .btn-outline:hover {
-    background-color: var(--primary-light);
+    background-color: rgb(39, 39, 70);
+    color: white;
 }
 
 .btn-large {

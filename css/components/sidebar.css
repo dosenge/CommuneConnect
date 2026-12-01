@@ -36,7 +36,7 @@
 .sidebar-logo {
     width: 45px;
     height: 45px;
-
+    top: -20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -273,8 +273,9 @@
 .logo-link {
     display: flex;
     align-items: center;
+
     gap: 12px;
-    text-decoration: none;
+    align-content: end;
 }
 
 .logo-icon {
@@ -303,7 +304,7 @@
 
 .logo-text small {
     color: #64748b;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* Profil sidebar */

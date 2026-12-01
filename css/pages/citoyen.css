@@ -1333,6 +1333,15 @@
    CORRECTION RESPONSIVE DE L'EN-TÊTE
 ========================================== */
 
+.profile-avatar {
+    text-align: center;
+    align-items: center;
+    background-color: #1646a3;
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    size: 25px;
+}
 .dashboard-header {
     display: flex;
     justify-content: space-between;
