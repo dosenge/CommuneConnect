@@ -1,5 +1,5 @@
 // ==========================================
-// COMMUNECONNECT - SUIVI DES DEMANDES
+// KinCommune - SUIVI DES DEMANDES
 // ==========================================
 
 // 1. Données de démonstration

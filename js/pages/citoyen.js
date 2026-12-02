@@ -1,5 +1,5 @@
 /* ==========================================
-   COMMUNECONNECT - ESPACE CITOYEN
+   KinCommune - ESPACE CITOYEN
 ========================================== */
 
 // Récupération des éléments HTML

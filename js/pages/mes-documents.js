@@ -1,5 +1,5 @@
 // ======================================================
-// COMMUNECONNECT - MES DOCUMENTS
+// KinCommune - MES DOCUMENTS
 // ======================================================
 
 // 1. DONNÉES DE DÉMONSTRATION
@@ -386,7 +386,7 @@ function telechargerDocument(id) {
     */
 
     const contenu = `
-COMMUNECONNECT
+KinCommune
 SERVICES COMMUNAUX NUMÉRIQUES
 
 DOCUMENT ADMINISTRATIF - DEMONSTRATION

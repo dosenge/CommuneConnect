@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Paramètres | CommuneConnect</title>
+        <title>Paramètres | KinCommune</title>
 
         <link rel="stylesheet" href="../../css/main.css" />
         <link rel="stylesheet" href="../../css/pages/admin.css" />
@@ -14,51 +14,59 @@
         <div class="admin-layout">
             <!-- BARRE LATERALE -->
             <aside class="admin-sidebar">
-                <!-- LOGO -->
                 <div class="admin-logo">
                     <div class="admin-logo-icon">CC</div>
 
                     <div class="admin-logo-text">
-                        <h2>CommuneConnect</h2>
+                        <h2>KinCommune</h2>
                         <span>Administration</span>
                     </div>
                 </div>
 
-                <!-- NAVIGATION -->
                 <nav class="admin-navigation">
                     <p class="admin-nav-title">MENU PRINCIPAL</p>
 
                     <a href="tableau-de-bord.html" class="admin-nav-link">
-                        <span>▦</span>
+                        <span>🏠</span>
                         <span>Tableau de bord</span>
                     </a>
 
                     <a href="demandes.html" class="admin-nav-link">
-                        <span>▤</span>
-                        <span>Demandes</span>
+                        <span>📋</span>
+                        <span>Gestion des demandes</span>
                     </a>
 
                     <a href="citoyens.html" class="admin-nav-link">
-                        <span>♙</span>
+                        <span>👥</span>
                         <span>Citoyens</span>
                     </a>
 
-                    <a href="document.html" class="admin-nav-link">
-                        <span>▧</span>
-                        <span>Documents</span>
+                    <a href="documents.html" class="admin-nav-link">
+                        <span>📄</span>
+                        <span>Documents administratifs</span>
                     </a>
 
+                    <p class="admin-nav-title">AUTRES</p>
+
                     <a href="parametres.html" class="admin-nav-link active">
-                        <span>⚙</span>
+                        <span>⚙️</span>
                         <span>Paramètres</span>
                     </a>
                 </nav>
 
-                <!-- BAS DU MENU -->
                 <div class="admin-sidebar-bottom">
+                    <div class="admin-user">
+                        <div class="admin-user-avatar">AD</div>
+
+                        <div class="admin-user-info">
+                            <strong>Administrateur</strong>
+                            <span>Admin communal</span>
+                        </div>
+                    </div>
+
                     <a href="../../index.html" class="admin-logout">
-                        <span>↪</span>
-                        <span>Déconnexion</span>
+                        <span>🚪</span>
+                        Déconnexion
                     </a>
                 </div>
             </aside>
@@ -68,7 +76,7 @@
                 <header class="admin-header">
                     <div>
                         <h1>Paramètres</h1>
-                        <p>Configurez les informations de CommuneConnect.</p>
+                        <p>Configurez les informations de KinCommune.</p>
                     </div>
                 </header>
 
@@ -77,7 +85,7 @@
                     <div class="settings-card">
                         <div class="settings-card-heading">
                             <h2>Informations de la plateforme</h2>
-                            <p>Informations générales de CommuneConnect.</p>
+                            <p>Informations générales de KinCommune.</p>
                         </div>
 
                         <form id="platformSettingsForm">
@@ -89,7 +97,7 @@
                                 <input
                                     type="text"
                                     id="platformName"
-                                    value="CommuneConnect"
+                                    value="KinCommune"
                                     required
                                 />
                             </div>
@@ -112,7 +120,7 @@ Plateforme numérique de gestion des services administratifs des communes de Kin
                                 <input
                                     type="email"
                                     id="platformEmail"
-                                    value="contact@communeconnect.cd"
+                                    value="contact@KinCommune.cd"
                                     required
                                 />
                             </div>
@@ -203,7 +211,7 @@ Plateforme numérique de gestion des services administratifs des communes de Kin
                                 <input
                                     type="email"
                                     id="adminEmail"
-                                    value="admin@communeconnect.cd"
+                                    value="admin@KinCommune.cd"
                                     required
                                 />
                             </div>

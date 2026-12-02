@@ -1,9 +1,9 @@
 // ========================================
-// COMMUNECONNECT
+// KinCommune
 // JavaScript principal
 // ========================================
 
-console.log('CommuneConnect est chargé !');
+console.log('KinCommune est chargé !');
 
 // ========================================
 // MENU MOBILE

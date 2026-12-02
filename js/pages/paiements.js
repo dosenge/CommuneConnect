@@ -1,5 +1,5 @@
 // ======================================================
-// COMMUNECONNECT - MES PAIEMENTS
+// KinCommune - MES PAIEMENTS
 // ======================================================
 
 // 1. DONNÉES DE DÉMONSTRATION
@@ -463,7 +463,7 @@ function downloadPaymentReceipt(payment) {
 
     const content = `
 ========================================
-          COMMUNECONNECT
+          KinCommune
      SERVICES COMMUNAUX NUMÉRIQUES
 ========================================
 

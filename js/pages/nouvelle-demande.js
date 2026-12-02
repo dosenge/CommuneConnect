@@ -1,5 +1,5 @@
 /* ==========================================
-   COMMUNECONNECT
+   KinCommune
    NOUVELLE DEMANDE
    FORMULAIRE MULTI-ÉTAPES
 ========================================== */

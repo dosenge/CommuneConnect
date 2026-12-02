@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /* =========================================
-   COMMUNECONNECT
+   KinCommune
    GESTION DES PARAMETRES ADMINISTRATEUR
 ========================================= */
 
@@ -742,7 +742,7 @@ if (platformForm) {
     // Charger les informations enregistrées
 
     const savedPlatform = JSON.parse(
-        localStorage.getItem('communeConnectPlatform')
+        localStorage.getItem('KinCommunePlatform')
     );
 
     if (savedPlatform) {
@@ -770,7 +770,7 @@ if (platformForm) {
         };
 
         localStorage.setItem(
-            'communeConnectPlatform',
+            'KinCommunePlatform',
             JSON.stringify(platformData)
         );
 
@@ -794,7 +794,7 @@ if (adminAccountForm) {
 
     // Charger les informations enregistrées
 
-    const savedAdmin = JSON.parse(localStorage.getItem('communeConnectAdmin'));
+    const savedAdmin = JSON.parse(localStorage.getItem('KinCommuneAdmin'));
 
     if (savedAdmin) {
         adminName.value = savedAdmin.name || '';
@@ -816,7 +816,7 @@ if (adminAccountForm) {
             email: adminEmail.value.trim(),
         };
 
-        localStorage.setItem('communeConnectAdmin', JSON.stringify(adminData));
+        localStorage.setItem('KinCommuneAdmin', JSON.stringify(adminData));
 
         afficherMessage(
             adminAccountForm,
