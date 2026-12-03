@@ -1,12 +1,11 @@
 // ========================================
-// KinCommune
+// COMMUNECONNECT
 // INSCRIPTION CITOYEN
 // ========================================
 
 const registerForm = document.getElementById('registerForm');
 
 const registerPassword = document.getElementById('registerPassword');
-
 const confirmPassword = document.getElementById('confirmPassword');
 
 const registerMessage = document.getElementById('registerMessage');
@@ -20,56 +19,47 @@ const passwordButtons = document.querySelectorAll('.password-toggle');
 passwordButtons.forEach(function (button) {
     button.addEventListener('click', function () {
         const targetId = button.dataset.target;
-
         const input = document.getElementById(targetId);
 
         if (!input) return;
 
         if (input.type === 'password') {
             input.type = 'text';
-
             button.textContent = '🙈';
         } else {
             input.type = 'password';
-
             button.textContent = '👁';
         }
     });
 });
 
 // ========================================
-// VALIDATION
+// ENVOYER LE FORMULAIRE À PHP
 // ========================================
 
-registerForm.addEventListener('submit', function (event) {
+registerForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     // Vérifier la correspondance des mots de passe
-
     if (registerPassword.value !== confirmPassword.value) {
         afficherMessageInscription(
             'Les mots de passe ne correspondent pas.',
             'error'
         );
-
         confirmPassword.focus();
-
         return;
     }
 
-    // Vérifier la longueur
-
+    // Vérifier la longueur du mot de passe
     if (registerPassword.value.length < 8) {
         afficherMessageInscription(
             'Le mot de passe doit contenir au moins 8 caractères.',
             'error'
         );
-
         return;
     }
 
-    // Vérifier l'acceptation des conditions
-
+    // Vérifier les conditions d'utilisation
     const acceptTerms = document.getElementById('acceptTerms');
 
     if (!acceptTerms.checked) {
@@ -77,26 +67,54 @@ registerForm.addEventListener('submit', function (event) {
             "Veuillez accepter les conditions d'utilisation.",
             'error'
         );
-
         return;
     }
 
-    // Validation frontend
+    // Désactiver le bouton pendant l'envoi
+    const submitButton = registerForm.querySelector('[type="submit"]');
+    submitButton.disabled = true;
 
     afficherMessageInscription(
-        'Inscription validée côté frontend ! La création réelle du compte sera développée avec PHP et MySQL.',
+        'Création de votre compte en cours...',
         'success'
     );
 
-    console.log("Formulaire d'inscription validé.");
+    try {
+        // Envoyer les données à PHP
+        const response = await fetch(
+            '../../backend/authentification/inscription.php',
+            {
+                method: 'POST',
+                body: new FormData(registerForm),
+            }
+        );
+
+        const resultat = await response.json();
+
+        if (resultat.success) {
+            afficherMessageInscription(resultat.message, 'success');
+
+            registerForm.reset();
+        } else {
+            afficherMessageInscription(resultat.message, 'error');
+        }
+    } catch (erreur) {
+        console.error('Erreur :', erreur);
+
+        afficherMessageInscription(
+            'Impossible de contacter le serveur. Vérifiez que XAMPP fonctionne.',
+            'error'
+        );
+    } finally {
+        submitButton.disabled = false;
+    }
 });
 
 // ========================================
-// AFFICHAGE DES MESSAGES
+// AFFICHER LES MESSAGES
 // ========================================
 
 function afficherMessageInscription(message, type) {
     registerMessage.textContent = message;
-
     registerMessage.className = 'login-message ' + type;
 }
