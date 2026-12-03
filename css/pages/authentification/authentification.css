@@ -1,0 +1,512 @@
+/* ==========================================
+   COMMUNECONNECT
+   PAGE CONNEXION - STYLE COMPLET
+========================================== */
+
+/* RESET LOCAL */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background: #eef4ff;
+    color: #1e293b;
+}
+
+/* ==========================================
+   PAGE PRINCIPALE
+========================================== */
+
+.auth-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+}
+
+/* ==========================================
+   CARTE DE CONNEXION
+========================================== */
+
+.auth-card {
+    display: block;
+
+    width: 100%;
+    max-width: 520px;
+
+    padding: 45px 40px;
+
+    margin: 0 auto;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(30, 64, 175, 0.1);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.auth-header {
+    display: block;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 0;
+    margin-bottom: 40px;
+
+    border: none;
+
+    background: transparent;
+}
+
+.auth-logo {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    background: #1d4f91;
+    color: #ffffff;
+
+    border-radius: 17px;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.auth-header h1 {
+    margin: 0 0 12px;
+
+    color: #1d4f91;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.auth-header p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+/* ==========================================
+   TITRE DE CONNEXION
+========================================== */
+
+.auth-title {
+    margin-bottom: 30px;
+}
+
+.auth-title h2 {
+    margin: 0 0 12px;
+
+    color: #172554;
+
+    font-size: 25px;
+}
+
+.auth-title p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   FORMULAIRE
+========================================== */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    display: block;
+
+    width: 100%;
+    height: 54px;
+
+    padding: 0 16px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    border-color: #1d4f91;
+
+    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.12);
+}
+
+/* ==========================================
+   CHAMP MOT DE PASSE
+========================================== */
+
+.password-field {
+    position: relative;
+
+    width: 100%;
+}
+
+.password-field input {
+    padding-right: 55px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.password-toggle:hover {
+    background: #f1f5f9;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #1d4f91;
+}
+
+/* ==========================================
+   OPTIONS DE CONNEXION
+========================================== */
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin: 5px 0 25px;
+
+    font-size: 13px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #475569;
+
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: #1d4f91;
+
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #1d4f91;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.login-message {
+    display: none;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-message.error {
+    display: block;
+
+    background: #fee2e2;
+    color: #991b1b;
+
+    border: 1px solid #fecaca;
+}
+
+.login-message.success {
+    display: block;
+
+    background: #dcfce7;
+    color: #166534;
+
+    border: 1px solid #bbf7d0;
+}
+
+/* ==========================================
+   BOUTON CONNEXION
+========================================== */
+
+#loginButton {
+    display: block;
+
+    width: 100%;
+    min-height: 54px;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #1d4f91;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s,
+        transform 0.2s;
+}
+
+#loginButton:hover {
+    background: #163d73;
+
+    transform: translateY(-1px);
+}
+
+#loginButton:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+/* ==========================================
+   LIEN INSCRIPTION
+========================================== */
+
+.auth-footer {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 28px;
+
+    text-align: center;
+}
+
+.auth-footer p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auth-footer a {
+    color: #1d4f91;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   PIED DE PAGE
+========================================== */
+
+.auth-bottom {
+    display: block;
+
+    width: 100%;
+    max-width: 520px;
+
+    padding: 25px 10px 0;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-bottom p {
+    margin: 0;
+}
+
+/* ==========================================
+   RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 25px 15px;
+    }
+
+    .auth-card {
+        padding: 35px 30px;
+    }
+
+    .auth-header h1 {
+        font-size: 27px;
+    }
+
+    .auth-title h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 15px 10px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+
+        border-radius: 15px;
+    }
+
+    .auth-header {
+        margin-bottom: 30px;
+    }
+
+    .auth-logo {
+        width: 58px;
+        height: 58px;
+
+        font-size: 22px;
+    }
+
+    .auth-header h1 {
+        font-size: 24px;
+    }
+
+    .auth-header p {
+        font-size: 12px;
+    }
+
+    .auth-title h2 {
+        font-size: 21px;
+    }
+
+    .auth-title p {
+        font-size: 13px;
+    }
+
+    .form-group input {
+        height: 50px;
+    }
+
+    .auth-options {
+        flex-wrap: wrap;
+
+        font-size: 12px;
+    }
+
+    #loginButton {
+        min-height: 50px;
+    }
+
+    .auth-bottom {
+        font-size: 11px;
+    }
+}

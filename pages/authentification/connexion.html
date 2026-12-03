@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Connexion | KinCommune</title>
+        <link rel="stylesheet" href="../../css/reset.css" />
+        <link rel="stylesheet" href="../../css/variables.css" />
+        <link rel="stylesheet" href="../../css/main.css" />
+        <link
+            rel="stylesheet"
+            href="../../css/pages/authentification/authentification.css"
+        />
+        <link rel="stylesheet" href="../../css/responsive.css" />
+    </head>
+
+    <body>
+        <main class="auth-container">
+            <section class="auth-card">
+                <header class="auth-header">
+                    <div class="auth-logo">KC</div>
+
+                    <h1>KinCommune</h1>
+
+                    <p>Services communaux numériques</p>
+                </header>
+
+                <div class="auth-title">
+                    <h2>Bienvenue !</h2>
+
+                    <p>Connectez-vous à votre espace citoyen.</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Adresse e-mail</label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Votre mot de passe"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="loginPassword"
+                                aria-label="Afficher ou masquer le mot de passe"
+                            >
+                                👁
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe" />
+                            Se souvenir de moi
+                        </label>
+
+                        <a href="#" class="forgot-password">
+                            Mot de passe oublié ?
+                        </a>
+                    </div>
+
+                    <div id="loginMessage" class="login-message"></div>
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="btn btn-primary"
+                    >
+                        Se connecter
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>
+                        Vous n'avez pas encore de compte ?
+                        <a href="inscription.html">Créer un compte</a>
+                    </p>
+                </div>
+            </section>
+
+            <footer class="auth-bottom">
+                <p>
+                    &copy; 2026 CommuneConnect - Services communaux de Kinshasa
+                </p>
+            </footer>
+        </main>
+
+        <script src="../../js/pages/connexion.js"></script>
+    </body>
+</html>
