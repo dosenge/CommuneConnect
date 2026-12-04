@@ -1,300 +1,307 @@
 <!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Gestion des documents | KinCommune</title>
 
-        <link rel="stylesheet" href="../../css/style.css" />
-        <link rel="stylesheet" href="../../css/pages/admin.css" />
-    </head>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion des documents | KinCommune</title>
 
-    <body>
-        <div class="admin-layout">
-            <!-- Barre latérale -->
-            <aside class="admin-sidebar">
-                <div class="admin-logo">
-                    <div class="admin-logo-icon">CC</div>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/pages/admin.css" />
+</head>
 
-                    <div class="admin-logo-text">
-                        <h2>KinCommune</h2>
-                        <span>Administration</span>
+<body>
+    <div class="admin-layout">
+        <!-- Barre latérale -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <div class="admin-logo-icon">CC</div>
+
+                <div class="admin-logo-text">
+                    <h2>KinCommune</h2>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <nav class="admin-navigation">
+                <p class="admin-nav-title">MENU PRINCIPAL</p>
+
+                <a href="tableau-de-bord.html" class="admin-nav-link">
+                    <span>🏠</span>
+                    <span>Tableau de bord</span>
+                </a>
+
+                <a href="demandes.html" class="admin-nav-link">
+                    <span>📋</span>
+                    <span>Gestion des demandes</span>
+                </a>
+
+                <a href="citoyens.html" class="admin-nav-link">
+                    <span>👥</span>
+                    <span>Citoyens</span>
+                </a>
+
+                <a href="documents.html" class="admin-nav-link active">
+                    <span>📄</span>
+                    <span>Documents administratifs</span>
+                </a>
+
+                <p class="admin-nav-title">AUTRES</p>
+
+                <a href="parametres.html" class="admin-nav-link">
+                    <span>⚙️</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <div class="admin-user">
+                    <div class="admin-user-avatar">AD</div>
+
+                    <div class="admin-user-info">
+                        <strong>Administrateur</strong>
+                        <span>Admin communal</span>
                     </div>
                 </div>
 
-                <nav class="admin-navigation">
-                    <p class="admin-nav-title">MENU PRINCIPAL</p>
+                <a href="../../index.html" class="admin-logout">
+                    <span>🚪</span>
+                    Déconnexion
+                </a>
+            </div>
+        </aside>
 
-                    <a href="tableau-de-bord.html" class="admin-nav-link">
-                        <span>🏠</span>
-                        <span>Tableau de bord</span>
-                    </a>
+        <!-- Contenu principal -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <h1>Gestion des documents</h1>
+                    <p>
+                        Gérez les documents administratifs proposés aux
+                        citoyens.
+                    </p>
+                </div>
+            </header>
 
-                    <a href="demandes.html" class="admin-nav-link">
-                        <span>📋</span>
-                        <span>Gestion des demandes</span>
-                    </a>
-
-                    <a href="citoyens.html" class="admin-nav-link">
-                        <span>👥</span>
-                        <span>Citoyens</span>
-                    </a>
-
-                    <a href="documents.html" class="admin-nav-link active">
-                        <span>📄</span>
-                        <span>Documents administratifs</span>
-                    </a>
-
-                    <p class="admin-nav-title">AUTRES</p>
-
-                    <a href="parametres.html" class="admin-nav-link">
-                        <span>⚙️</span>
-                        <span>Paramètres</span>
-                    </a>
-                </nav>
-
-                <div class="admin-sidebar-bottom">
-                    <div class="admin-user">
-                        <div class="admin-user-avatar">AD</div>
-
-                        <div class="admin-user-info">
-                            <strong>Administrateur</strong>
-                            <span>Admin communal</span>
+            <section class="admin-content">
+                <!-- Statistiques -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div>
+                            <p>Documents disponibles</p>
+                            <h3>06</h3>
                         </div>
+                        <span class="stat-icon">📄</span>
                     </div>
 
-                    <a href="../../index.html" class="admin-logout">
-                        <span>🚪</span>
-                        Déconnexion
-                    </a>
+                    <div class="admin-stat-card">
+                        <div>
+                            <p>Documents actifs</p>
+                            <h3>05</h3>
+                        </div>
+                        <span class="stat-icon">✅</span>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div>
+                            <p>Documents désactivés</p>
+                            <h3>01</h3>
+                        </div>
+                        <span class="stat-icon">⏸️</span>
+                    </div>
                 </div>
-            </aside>
-            <!-- Contenu principal -->
-            <main class="admin-main">
-                <header class="admin-header">
+
+                <!-- En-tête de la liste -->
+                <div class="admin-section-header">
                     <div>
-                        <h1>Gestion des documents</h1>
+                        <h2>Liste des documents</h2>
                         <p>
-                            Gérez les documents administratifs proposés aux
-                            citoyens.
+                            Consultez et gérez les types de documents
+                            administratifs.
                         </p>
                     </div>
-                </header>
 
-                <section class="admin-content">
-                    <!-- Statistiques -->
-                    <div class="admin-stats-grid">
-                        <div class="admin-stat-card">
-                            <div>
-                                <p>Documents disponibles</p>
-                                <h3>06</h3>
-                            </div>
-                            <span class="stat-icon">📄</span>
-                        </div>
+                    <button type="button" class="add-document-button">
+                        + Ajouter un document
+                    </button>
+                </div>
 
-                        <div class="admin-stat-card">
-                            <div>
-                                <p>Documents actifs</p>
-                                <h3>05</h3>
-                            </div>
-                            <span class="stat-icon">✅</span>
-                        </div>
-
-                        <div class="admin-stat-card">
-                            <div>
-                                <p>Documents désactivés</p>
-                                <h3>01</h3>
-                            </div>
-                            <span class="stat-icon">⏸️</span>
-                        </div>
+                <!-- Filtres -->
+                <div class="document-filters">
+                    <div class="document-search">
+                        <input type="search" id="searchDocument" placeholder="Rechercher un document..." />
                     </div>
 
-                    <!-- En-tête de la liste -->
-                    <div class="admin-section-header">
-                        <div>
-                            <h2>Liste des documents</h2>
-                            <p>
-                                Consultez et gérez les types de documents
-                                administratifs.
-                            </p>
-                        </div>
+                    <select id="filterDocumentStatus">
+                        <option value="">Tous les statuts</option>
+                        <option value="actif">Actifs</option>
+                        <option value="desactive">Désactivés</option>
+                    </select>
 
-                        <button type="button" class="add-document-button">
-                            + Ajouter un document
-                        </button>
+                    <button type="button" id="resetDocumentFilters">
+                        Réinitialiser
+                    </button>
+                </div>
+
+                <!-- Tableau des documents -->
+                <div class="admin-table-container">
+                    <table class="admin-table" id="documentsTable">
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Nom du document</th>
+                                <th>Catégorie</th>
+                                <th>Frais (FC)</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr data-status="actif">
+                                <td>DOC-001</td>
+                                <td>Attestation de résidence</td>
+                                <td>Résidence</td>
+                                <td>15 000</td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        Actif
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="actif">
+                                <td>DOC-002</td>
+                                <td>Certificat de bonne vie et mœurs</td>
+                                <td>Certificat</td>
+                                <td>20 000</td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        Actif
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="actif">
+                                <td>DOC-003</td>
+                                <td>Attestation de naissance</td>
+                                <td>État civil</td>
+                                <td>10 000</td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        Actif
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="actif">
+                                <td>DOC-004</td>
+                                <td>Attestation de célibat</td>
+                                <td>État civil</td>
+                                <td>12 000</td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        Actif
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="actif">
+                                <td>DOC-005</td>
+                                <td>
+                                    Attestation de composition familiale
+                                </td>
+                                <td>Famille</td>
+                                <td>15 000</td>
+                                <td>
+                                    <span class="status-badge status-active">
+                                        Actif
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="desactive">
+                                <td>DOC-006</td>
+                                <td>Ancien certificat administratif</td>
+                                <td>Autre</td>
+                                <td>10 000</td>
+                                <td>
+                                    <span class="status-badge status-suspended">
+                                        Désactivé
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="document-edit-button">
+                                        Modifier
+                                    </button>
+
+                                    <button type="button" class="delete-document">
+                                        Supprimer
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="admin-empty-state" id="noDocumentsResult" hidden>
+                        Aucun document trouvé.
                     </div>
+                </div>
 
-                    <!-- Filtres -->
-                    <div class="document-filters">
-                        <div class="document-search">
-                            <input
-                                type="search"
-                                id="searchDocument"
-                                placeholder="Rechercher un document..."
-                            />
-                        </div>
+                <p class="document-count">
+                    Documents affichés :
+                    <strong id="documentsCount">6</strong>
+                </p>
+            </section>
+        </main>
+    </div>
 
-                        <select id="filterDocumentStatus">
-                            <option value="">Tous les statuts</option>
-                            <option value="actif">Actifs</option>
-                            <option value="desactive">Désactivés</option>
-                        </select>
+    <script src="../../js/admin.js"></script>
+</body>
 
-                        <button type="button" id="resetDocumentFilters">
-                            Réinitialiser
-                        </button>
-                    </div>
-
-                    <!-- Tableau des documents -->
-                    <div class="admin-table-container">
-                        <table class="admin-table" id="documentsTable">
-                            <thead>
-                                <tr>
-                                    <th>Référence</th>
-                                    <th>Nom du document</th>
-                                    <th>Catégorie</th>
-                                    <th>Frais (FC)</th>
-                                    <th>Statut</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr data-status="actif">
-                                    <td>DOC-001</td>
-                                    <td>Attestation de résidence</td>
-                                    <td>Résidence</td>
-                                    <td>15 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-active"
-                                        >
-                                            Actif
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr data-status="actif">
-                                    <td>DOC-002</td>
-                                    <td>Certificat de bonne vie et mœurs</td>
-                                    <td>Certificat</td>
-                                    <td>20 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-active"
-                                        >
-                                            Actif
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr data-status="actif">
-                                    <td>DOC-003</td>
-                                    <td>Attestation de naissance</td>
-                                    <td>État civil</td>
-                                    <td>10 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-active"
-                                        >
-                                            Actif
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr data-status="actif">
-                                    <td>DOC-004</td>
-                                    <td>Attestation de célibat</td>
-                                    <td>État civil</td>
-                                    <td>12 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-active"
-                                        >
-                                            Actif
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr data-status="actif">
-                                    <td>DOC-005</td>
-                                    <td>
-                                        Attestation de composition familiale
-                                    </td>
-                                    <td>Famille</td>
-                                    <td>15 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-active"
-                                        >
-                                            Actif
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-
-                                <tr data-status="desactive">
-                                    <td>DOC-006</td>
-                                    <td>Ancien certificat administratif</td>
-                                    <td>Autre</td>
-                                    <td>10 000</td>
-                                    <td>
-                                        <span
-                                            class="status-badge status-suspended"
-                                        >
-                                            Désactivé
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <button class="document-edit-button">
-                                            Modifier
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <div
-                            class="admin-empty-state"
-                            id="noDocumentsResult"
-                            hidden
-                        >
-                            Aucun document trouvé.
-                        </div>
-                    </div>
-
-                    <p class="document-count">
-                        Documents affichés :
-                        <strong id="documentsCount">6</strong>
-                    </p>
-                </section>
-            </main>
-        </div>
-
-        <script src="../../js/admin.js"></script>
-    </body>
 </html>

@@ -505,10 +505,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     row.dataset.status = newStatus;
 
                     row.cells[4].innerHTML = `
-                        <span class="status-badge ${
-                            newStatus === 'actif'
-                                ? 'status-active'
-                                : 'status-suspended'
+                        <span class="status-badge ${newStatus === 'actif'
+                            ? 'status-active'
+                            : 'status-suspended'
                         }">
                             ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
                         </span>
@@ -526,11 +525,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         <td></td>
                         <td></td>
                         <td>
-                            <span class="status-badge ${
-                                newStatus === 'actif'
-                                    ? 'status-active'
-                                    : 'status-suspended'
-                            }">
+                            <span class="status-badge ${newStatus === 'actif'
+                            ? 'status-active'
+                            : 'status-suspended'
+                        }">
                                 ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
                             </span>
                         </td>
@@ -881,4 +879,71 @@ if (passwordForm) {
 
         passwordForm.reset();
     });
+}
+
+
+// ========================================
+// SUPPRESSION DES DOCUMENTS
+// ========================================
+
+
+// ========================================
+// SUPPRESSION DES DOCUMENTS
+// ========================================
+
+// ========================================
+// SUPPRESSION DES DOCUMENTS
+// ========================================
+
+function initialiserSuppressionDocuments() {
+    const boutons = document.querySelectorAll('.delete-document');
+
+    boutons.forEach(function (bouton) {
+        bouton.onclick = function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const ligne = this.closest('tr');
+
+            if (!ligne) return;
+
+            const nomDocument = ligne.cells[1]
+                ? ligne.cells[1].textContent.trim()
+                : 'ce document';
+
+            const confirmation = window.confirm(
+                'Voulez-vous vraiment supprimer le document "' +
+                nomDocument +
+                '" ?'
+            );
+
+            if (!confirmation) return;
+
+            ligne.remove();
+
+            const tableau = document.getElementById('documentsTable');
+            const compteur = document.getElementById('documentsCount');
+            const messageVide = document.getElementById('noDocumentsResult');
+
+            const lignesRestantes = tableau.querySelectorAll('tbody tr');
+
+            if (compteur) {
+                compteur.textContent = lignesRestantes.length;
+            }
+
+            if (messageVide) {
+                messageVide.hidden = lignesRestantes.length !== 0;
+            }
+
+            console.log('Document supprimé : ' + nomDocument);
+        };
+    });
+
+    console.log('Gestion de suppression initialisée : ' + boutons.length + ' boutons');
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialiserSuppressionDocuments);
+} else {
+    initialiserSuppressionDocuments();
 }

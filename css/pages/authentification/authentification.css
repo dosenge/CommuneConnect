@@ -1,512 +1,521 @@
 /* ==========================================
    COMMUNECONNECT
-   PAGE CONNEXION - STYLE COMPLET
+   PAGE INSCRIPTION - STYLE COMPLET
+   CSS ISOLE DE LA PAGE INSCRIPTION
 ========================================== */
 
 /* RESET LOCAL */
-
-*,
-*::before,
-*::after {
+body.register-page,
+body.register-page *,
+body.register-page *::before,
+body.register-page *::after {
     box-sizing: border-box;
 }
 
-body {
+/* PAGE */
+body.register-page {
     min-height: 100vh;
     margin: 0;
     padding: 0;
-
-    font-family: 'Segoe UI', Arial, sans-serif;
-
+    font-family: "Segoe UI", Arial, sans-serif;
     background: #eef4ff;
     color: #1e293b;
 }
 
-/* ==========================================
-   PAGE PRINCIPALE
-========================================== */
-
-.auth-container {
+/* HEADER */
+body.register-page .site-header {
     width: 100%;
-    min-height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 35px 20px;
+    min-height: 15px;
 }
 
-/* ==========================================
-   CARTE DE CONNEXION
-========================================== */
-
-.auth-card {
-    display: block;
-
+/* PAGE PRINCIPALE */
+body.register-page .register-main {
     width: 100%;
-    max-width: 520px;
+    padding: 45px 20px 60px;
+}
 
-    padding: 45px 40px;
-
+body.register-page .register-container {
+    width: 100%;
+    max-width: 1000px;
     margin: 0 auto;
-
-    background: #ffffff;
-
-    border-radius: 20px;
-
-    box-shadow: 0 15px 45px rgba(30, 64, 175, 0.1);
 }
 
-/* ==========================================
-   HEADER
-========================================== */
-
-.auth-header {
-    display: block;
-
-    width: 100%;
-
+/* INTRODUCTION */
+body.register-page .register-heading {
     text-align: center;
-
-    padding: 0;
     margin-bottom: 40px;
-
-    border: none;
-
-    background: transparent;
 }
 
-.auth-logo {
-    width: 65px;
-    height: 65px;
-
+body.register-page .form-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-
+    width: 70px;
+    height: 70px;
     margin: 0 auto 20px;
-
     background: #1d4f91;
     color: #ffffff;
-
-    border-radius: 17px;
-
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.auth-header h1 {
-    margin: 0 0 12px;
-
-    color: #1d4f91;
-
+    border-radius: 20px;
     font-size: 30px;
+    box-shadow: 0 8px 20px rgba(29, 79, 145, 0.15);
+}
+
+body.register-page .register-heading h1 {
+    margin: 0 0 15px;
+    color: #1d4f91;
+    font-size: 32px;
     font-weight: 700;
 }
 
-.auth-header p {
-    margin: 0;
-
+body.register-page .register-heading p {
+    max-width: 600px;
+    margin: 0 auto;
     color: #64748b;
-
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-/* ==========================================
-   TITRE DE CONNEXION
-========================================== */
+/* FORMULAIRE */
+body.register-page #registerForm {
+    width: 100%;
+}
 
-.auth-title {
+body.register-page .form-section {
+    width: 100%;
+    padding: 35px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.05);
+}
+
+/* TITRES DES SECTIONS */
+body.register-page .form-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
     margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-.auth-title h2 {
-    margin: 0 0 12px;
+body.register-page .section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #e8f0fc;
+    color: #1d4f91;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
 
+body.register-page .form-section-heading h3 {
+    margin: 0 0 7px;
     color: #172554;
-
-    font-size: 25px;
+    font-size: 20px;
+    font-weight: 700;
 }
 
-.auth-title p {
+body.register-page .form-section-heading p {
     margin: 0;
-
     color: #64748b;
+    font-size: 13px;
+}
 
+/* GRILLE */
+body.register-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 22px;
+}
+
+body.register-page .form-group {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+body.register-page .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* LABELS */
+body.register-page .form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.register-page .required {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* CHAMPS */
+body.register-page .form-group input,
+body.register-page .form-group select {
+    display: block;
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
+}
+
+body.register-page .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+body.register-page .form-group input:hover,
+body.register-page .form-group select:hover {
+    border-color: #94a3b8;
+}
+
+body.register-page .form-group input:focus,
+body.register-page .form-group select:focus {
+    border-color: #1d4f91;
+    box-shadow: 0 0 0 4px rgba(29, 79, 145, 0.10);
+}
+
+/* DATE */
+body.register-page .form-group input[type="date"] {
+    cursor: pointer;
+}
+
+/* MOT DE PASSE */
+body.register-page .password-field {
+    position: relative;
+    width: 100%;
+}
+
+body.register-page .password-field input {
+    padding-right: 55px;
+}
+
+body.register-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+body.register-page .password-toggle:hover {
+    background: #f1f5f9;
+}
+
+body.register-page .password-toggle:focus-visible {
+    outline: 2px solid #1d4f91;
+}
+
+/* CONDITIONS */
+body.register-page .terms-group {
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+body.register-page .terms-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+body.register-page .terms-group input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: #1d4f91;
+    cursor: pointer;
+}
+
+/* MESSAGES */
+body.register-page .login-message {
+    display: none;
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* ==========================================
-   FORMULAIRE
-========================================== */
-
-.form-group {
-    margin-bottom: 24px;
-}
-
-.form-group label {
+body.register-page .login-message.error {
     display: block;
-
-    margin-bottom: 10px;
-
-    color: #334155;
-
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-group input {
-    display: block;
-
-    width: 100%;
-    height: 54px;
-
-    padding: 0 16px;
-
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #1e293b;
-
-    font-family: inherit;
-    font-size: 14px;
-
-    outline: none;
-
-    transition:
-        border-color 0.3s,
-        box-shadow 0.3s;
-}
-
-.form-group input::placeholder {
-    color: #94a3b8;
-}
-
-.form-group input:focus {
-    border-color: #1d4f91;
-
-    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.12);
-}
-
-/* ==========================================
-   CHAMP MOT DE PASSE
-========================================== */
-
-.password-field {
-    position: relative;
-
-    width: 100%;
-}
-
-.password-field input {
-    padding-right: 55px;
-}
-
-.password-toggle {
-    position: absolute;
-
-    top: 50%;
-    right: 14px;
-
-    transform: translateY(-50%);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-
-    border: none;
-    border-radius: 6px;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    font-size: 18px;
-}
-
-.password-toggle:hover {
-    background: #f1f5f9;
-}
-
-.password-toggle:focus-visible {
-    outline: 2px solid #1d4f91;
-}
-
-/* ==========================================
-   OPTIONS DE CONNEXION
-========================================== */
-
-.auth-options {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin: 5px 0 25px;
-
-    font-size: 13px;
-}
-
-.remember-option {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-
-    color: #475569;
-
-    cursor: pointer;
-}
-
-.remember-option input {
-    width: 16px;
-    height: 16px;
-
-    accent-color: #1d4f91;
-
-    cursor: pointer;
-}
-
-.forgot-password {
-    color: #1d4f91;
-
-    font-weight: 600;
-
-    text-decoration: none;
-}
-
-.forgot-password:hover {
-    text-decoration: underline;
-}
-
-/* ==========================================
-   MESSAGES
-========================================== */
-
-.login-message {
-    display: none;
-
-    width: 100%;
-
-    padding: 13px 15px;
-
-    margin-bottom: 20px;
-
-    border-radius: 8px;
-
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.login-message.error {
-    display: block;
-
     background: #fee2e2;
     color: #991b1b;
-
     border: 1px solid #fecaca;
 }
 
-.login-message.success {
+body.register-page .login-message.success {
     display: block;
-
     background: #dcfce7;
     color: #166534;
-
     border: 1px solid #bbf7d0;
 }
 
-/* ==========================================
-   BOUTON CONNEXION
-========================================== */
-
-#loginButton {
+/* BOUTON */
+body.register-page .register-button {
     display: block;
-
     width: 100%;
-    min-height: 54px;
-
-    padding: 15px 20px;
-
+    min-height: 56px;
+    padding: 16px 25px;
     border: none;
-    border-radius: 9px;
-
+    border-radius: 10px;
     background: #1d4f91;
     color: #ffffff;
-
     font-family: inherit;
     font-size: 15px;
     font-weight: 700;
-
     cursor: pointer;
-
     transition:
         background 0.3s,
-        transform 0.2s;
+        transform 0.2s,
+        box-shadow 0.3s;
 }
 
-#loginButton:hover {
+body.register-page .register-button:hover {
     background: #163d73;
-
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 79, 145, 0.15);
 }
 
-#loginButton:disabled {
+body.register-page .register-button:active {
+    transform: translateY(0);
+}
+
+body.register-page .register-button:disabled {
     opacity: 0.65;
-
     cursor: not-allowed;
-
     transform: none;
 }
 
-/* ==========================================
-   LIEN INSCRIPTION
-========================================== */
-
-.auth-footer {
-    display: block;
-
+/* LIEN CONNEXION */
+body.register-page .register-bottom {
     width: 100%;
-
-    margin-top: 28px;
-
+    margin-top: 30px;
     text-align: center;
-}
-
-.auth-footer p {
-    margin: 0;
-
     color: #64748b;
-
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
-.auth-footer a {
+body.register-page .register-bottom a {
     color: #1d4f91;
-
     font-weight: 700;
-
     text-decoration: none;
 }
 
-.auth-footer a:hover {
+body.register-page .register-bottom a:hover {
     text-decoration: underline;
 }
 
-/* ==========================================
-   PIED DE PAGE
-========================================== */
-
-.auth-bottom {
-    display: block;
-
+/* FOOTER */
+body.register-page>.auth-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 30px;
     width: 100%;
-    max-width: 520px;
-
-    padding: 25px 10px 0;
-
+    padding: 25px 20px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
     text-align: center;
+}
 
+body.register-page>.auth-footer p {
+    margin: 0;
     color: #64748b;
-
     font-size: 12px;
     line-height: 1.6;
 }
 
-.auth-bottom p {
-    margin: 0;
-}
-
-/* ==========================================
-   RESPONSIVE TABLETTE
-========================================== */
-
+/* TABLETTE */
 @media (max-width: 768px) {
-    .auth-container {
-        padding: 25px 15px;
+    body.register-page .register-main {
+        padding: 35px 18px 45px;
     }
 
-    .auth-card {
-        padding: 35px 30px;
-    }
-
-    .auth-header h1 {
-        font-size: 27px;
-    }
-
-    .auth-title h2 {
-        font-size: 23px;
-    }
-}
-
-/* ==========================================
-   RESPONSIVE MOBILE
-========================================== */
-
-@media (max-width: 480px) {
-    .auth-container {
-        padding: 15px 10px;
-    }
-
-    .auth-card {
-        padding: 30px 22px;
-
-        border-radius: 15px;
-    }
-
-    .auth-header {
+    body.register-page .register-heading {
         margin-bottom: 30px;
     }
 
-    .auth-logo {
+    body.register-page .register-heading h1 {
+        font-size: 27px;
+    }
+
+    body.register-page .register-heading p {
+        font-size: 14px;
+    }
+
+    body.register-page .form-section {
+        padding: 28px;
+    }
+
+    body.register-page .form-grid {
+        gap: 22px 18px;
+    }
+
+    body.register-page .form-section-heading h3 {
+        font-size: 18px;
+    }
+
+    body.register-page .form-group input,
+    body.register-page .form-group select {
+        height: 52px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 560px) {
+    body.register-page .register-main {
+        padding: 25px 12px 35px;
+    }
+
+    body.register-page .register-heading {
+        margin-bottom: 25px;
+    }
+
+    body.register-page .form-icon {
         width: 58px;
         height: 58px;
-
-        font-size: 22px;
+        margin-bottom: 15px;
+        border-radius: 16px;
+        font-size: 25px;
     }
 
-    .auth-header h1 {
-        font-size: 24px;
+    body.register-page .register-heading h1 {
+        font-size: 23px;
     }
 
-    .auth-header p {
-        font-size: 12px;
-    }
-
-    .auth-title h2 {
-        font-size: 21px;
-    }
-
-    .auth-title p {
+    body.register-page .register-heading p {
         font-size: 13px;
     }
 
-    .form-group input {
-        height: 50px;
+    body.register-page .form-section {
+        padding: 22px 18px;
+        margin-bottom: 20px;
+        border-radius: 14px;
     }
 
-    .auth-options {
-        flex-wrap: wrap;
+    body.register-page .form-section-heading {
+        gap: 12px;
+        margin-bottom: 25px;
+        padding-bottom: 18px;
+    }
 
+    body.register-page .section-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    body.register-page .form-section-heading h3 {
+        font-size: 16px;
+    }
+
+    body.register-page .form-section-heading p {
         font-size: 12px;
     }
 
-    #loginButton {
-        min-height: 50px;
+    body.register-page .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .auth-bottom {
-        font-size: 11px;
+    body.register-page .form-group.full-width {
+        grid-column: auto;
+    }
+
+    body.register-page .form-group label {
+        font-size: 13px;
+    }
+
+    body.register-page .form-group input,
+    body.register-page .form-group select {
+        height: 50px;
+        padding: 0 13px;
+        font-size: 13px;
+    }
+
+    body.register-page .terms-group {
+        padding: 15px;
+        margin-top: 25px;
+    }
+
+    body.register-page .terms-group label {
+        font-size: 12px;
+    }
+
+    body.register-page .register-button {
+        min-height: 52px;
+        padding: 14px 18px;
+        font-size: 14px;
+    }
+
+    body.register-page .register-bottom {
+        font-size: 13px;
+    }
+
+    body.register-page>.auth-footer {
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px 15px;
+    }
+}
+
+/* PETITS MOBILES */
+@media (max-width: 360px) {
+    body.register-page .register-heading h1 {
+        font-size: 21px;
+    }
+
+    body.register-page .form-section {
+        padding: 18px 14px;
+    }
+
+    body.register-page .form-section-heading h3 {
+        font-size: 15px;
+    }
+
+    body.register-page .form-group input,
+    body.register-page .form-group select {
+        font-size: 12px;
     }
 }
