@@ -12,7 +12,7 @@ try {
          ORDER BY id ASC"
     );
 
-    $documents = $requete->fetchAll();
+    $documents = $requete->fetchAll(PDO::FETCH_ASSOC);
 
     echo json_encode([
         'success' => true,
@@ -20,9 +20,8 @@ try {
     ], JSON_UNESCAPED_UNICODE);
 } catch (PDOException $e) {
     http_response_code(500);
-
     echo json_encode([
         'success' => false,
-        'message' => 'Erreur lors du chargement des documents.'
-    ]);
+        'message' => $e->getMessage()
+    ], JSON_UNESCAPED_UNICODE);
 }

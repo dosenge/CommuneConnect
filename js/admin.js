@@ -505,9 +505,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     row.dataset.status = newStatus;
 
                     row.cells[4].innerHTML = `
-                        <span class="status-badge ${newStatus === 'actif'
-                            ? 'status-active'
-                            : 'status-suspended'
+                        <span class="status-badge ${
+                            newStatus === 'actif'
+                                ? 'status-active'
+                                : 'status-suspended'
                         }">
                             ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
                         </span>
@@ -525,10 +526,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         <td></td>
                         <td></td>
                         <td>
-                            <span class="status-badge ${newStatus === 'actif'
-                            ? 'status-active'
-                            : 'status-suspended'
-                        }">
+                            <span class="status-badge ${
+                                newStatus === 'actif'
+                                    ? 'status-active'
+                                    : 'status-suspended'
+                            }">
                                 ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
                             </span>
                         </td>
@@ -881,11 +883,9 @@ if (passwordForm) {
     });
 }
 
-
 // ========================================
 // SUPPRESSION DES DOCUMENTS
 // ========================================
-
 
 // ========================================
 // SUPPRESSION DES DOCUMENTS
@@ -896,54 +896,169 @@ if (passwordForm) {
 // ========================================
 
 function initialiserSuppressionDocuments() {
-    const boutons = document.querySelectorAll('.delete-document');
+    // ========================================
+    // SUPPRESSION DES DOCUMENTS DEPUIS MYSQL
+    // ========================================
 
-    boutons.forEach(function (bouton) {
-        bouton.onclick = function (event) {
-            event.preventDefault();
-            event.stopPropagation();
+    document.addEventListener('click', async function (event) {
+        const bouton = event.target.closest('.delete-document');
 
-            const ligne = this.closest('tr');
+        if (!bouton) return;
 
-            if (!ligne) return;
+        event.preventDefault();
 
-            const nomDocument = ligne.cells[1]
-                ? ligne.cells[1].textContent.trim()
-                : 'ce document';
+        const ligne = bouton.closest('tr');
 
-            const confirmation = window.confirm(
-                'Voulez-vous vraiment supprimer le document "' +
-                nomDocument +
-                '" ?'
+        if (!ligne) return;
+
+        const nomDocument = ligne.cells[1].textContent.trim();
+        const idDocument = bouton.dataset.id;
+
+        if (
+            !confirm('Voulez-vous vraiment supprimer "' + nomDocument + '" ?')
+        ) {
+            return;
+        }
+
+        try {
+            const formulaire = new FormData();
+            formulaire.append('id', idDocument);
+
+            const reponse = await fetch(
+                '../../backend/documents/supprimer.php',
+                {
+                    method: 'POST',
+                    body: formulaire,
+                }
             );
 
-            if (!confirmation) return;
+            const resultat = await reponse.json();
+
+            if (!resultat.success) {
+                alert(resultat.message);
+                return;
+            }
 
             ligne.remove();
 
-            const tableau = document.getElementById('documentsTable');
             const compteur = document.getElementById('documentsCount');
-            const messageVide = document.getElementById('noDocumentsResult');
-
-            const lignesRestantes = tableau.querySelectorAll('tbody tr');
 
             if (compteur) {
-                compteur.textContent = lignesRestantes.length;
+                compteur.textContent =
+                    document.querySelectorAll('#documentsBody tr').length;
             }
 
-            if (messageVide) {
-                messageVide.hidden = lignesRestantes.length !== 0;
-            }
-
-            console.log('Document supprimé : ' + nomDocument);
-        };
+            alert('Document supprimé définitivement !');
+        } catch (erreur) {
+            console.error('Erreur de suppression :', erreur);
+            alert('Impossible de supprimer le document.');
+        }
     });
-
-    console.log('Gestion de suppression initialisée : ' + boutons.length + ' boutons');
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initialiserSuppressionDocuments);
+    document.addEventListener(
+        'DOMContentLoaded',
+        initialiserSuppressionDocuments
+    );
 } else {
     initialiserSuppressionDocuments();
 }
+
+// ========================================
+// CHARGEMENT DES DOCUMENTS DEPUIS MYSQL
+// ========================================
+
+function chargerDocuments() {
+    const tbody = document.getElementById('documentsBody');
+
+    if (!tbody) return;
+
+    fetch('../../backend/documents/lister.php')
+        .then((response) => response.json())
+        .then((data) => {
+            if (!data.success) {
+                alert('Erreur lors du chargement des documents.');
+                return;
+            }
+
+            tbody.innerHTML = '';
+            data.documents.forEach((doc) => {
+                const ligne = document.createElement('tr');
+
+                ligne.innerHTML = `
+                    <td>${doc.reference_document}</td>
+                    <td>${doc.nom}</td>
+                    <td>${doc.categorie}</td>
+                    <td>${Number(doc.frais).toLocaleString('fr-FR')} FC</td>
+                    <td>
+                        <span class="status-badge ${doc.statut}">
+                            ${doc.statut}
+                        </span>
+                    </td>
+                    <td>
+                       <button
+    type="button"
+    class="document-edit-button"
+    data-id="${doc.id}"
+>
+    Modifier
+</button>
+                        <button class="delete-document" data-id="${doc.id}">
+                            Supprimer
+                        </button>
+                    </td>
+                `;
+
+                tbody.appendChild(ligne);
+            });
+
+            const compteur = document.getElementById('documentsCount');
+
+            if (compteur) {
+                compteur.textContent = data.documents.length;
+            }
+
+            console.log('Documents chargés depuis MySQL.');
+        })
+        .catch((error) => {
+            console.error('Erreur :', error);
+            alert('Impossible de charger les documents.');
+        });
+}
+
+document.addEventListener('DOMContentLoaded', chargerDocuments);
+
+// ==========================================
+// MODIFIER UN DOCUMENT ADMINISTRATIF
+// ==========================================
+
+document.addEventListener('click', function (event) {
+    const bouton = event.target.closest('.document-edit-button');
+
+    if (!bouton) return;
+
+    const ligne = bouton.closest('tr');
+    const modal = document.getElementById('editDocumentModal');
+
+    if (!ligne || !modal) return;
+
+    document.getElementById('editDocumentId').value = bouton.dataset.id;
+
+    document.getElementById('editDocumentReference').value =
+        ligne.cells[0].textContent.trim();
+
+    document.getElementById('editDocumentName').value =
+        ligne.cells[1].textContent.trim();
+
+    document.getElementById('editDocumentCategory').value =
+        ligne.cells[2].textContent.trim();
+
+    document.getElementById('editDocumentFees').value =
+        ligne.cells[3].textContent.replace(/[^\d,.-]/g, '').replace(',', '.');
+
+    document.getElementById('editDocumentStatus').value =
+        ligne.cells[4].textContent.trim().toLowerCase();
+
+    modal.hidden = false;
+});
