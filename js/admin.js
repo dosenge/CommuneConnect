@@ -310,6 +310,10 @@ document.addEventListener('DOMContentLoaded', function () {
    GESTION DES DOCUMENTS
 ========================================= */
 
+// ========================================
+// DOCUMENTS - RECHERCHE ET FILTRAGE DYNAMIQUE
+// ========================================
+
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchDocument');
     const statusFilter = document.getElementById('filterDocumentStatus');
@@ -318,15 +322,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const documentsCount = document.getElementById('documentsCount');
     const emptyMessage = document.getElementById('noDocumentsResult');
 
-    // Vérifier que nous sommes sur la page des documents
-    if (!documentsTable) return;
-
-    const rows = Array.from(documentsTable.querySelectorAll('tbody tr'));
+    // Vérifier que nous sommes sur la page de gestion des documents
+    if (!documentsTable || !searchInput || !statusFilter) {
+        return;
+    }
 
     // Fonction de recherche et de filtrage
     function filterDocuments() {
         const searchValue = searchInput.value.toLowerCase().trim();
         const selectedStatus = statusFilter.value;
+
+        // Récupérer les lignes actuelles à chaque filtrage
+        const rows = Array.from(
+            documentsTable.querySelectorAll('#documentsBody tr')
+        );
 
         let visibleCount = 0;
 
@@ -334,8 +343,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const rowText = row.textContent.toLowerCase();
             const rowStatus = row.dataset.status;
 
+            // Recherche par référence, nom ou catégorie
             const matchesSearch = rowText.includes(searchValue);
 
+            // Filtrage par statut
             const matchesStatus =
                 selectedStatus === '' || rowStatus === selectedStatus;
 
@@ -348,27 +359,41 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        documentsCount.textContent = visibleCount;
+        // Actualiser le compteur
+        if (documentsCount) {
+            documentsCount.textContent = visibleCount;
+        }
 
-        emptyMessage.hidden = visibleCount !== 0;
+        // Afficher le message si aucun résultat
+        if (emptyMessage) {
+            emptyMessage.hidden = visibleCount !== 0;
+            emptyMessage.textContent =
+                'Aucun document ne correspond à votre recherche.';
+        }
+
+        console.log('Documents visibles après filtrage :', visibleCount);
     }
 
-    // Recherche
+    // Recherche en temps réel
     searchInput.addEventListener('input', filterDocuments);
 
     // Filtrage par statut
     statusFilter.addEventListener('change', filterDocuments);
 
-    // Réinitialisation
-    resetButton.addEventListener('click', function () {
-        searchInput.value = '';
-        statusFilter.value = '';
+    // Réinitialisation des filtres
+    if (resetButton) {
+        resetButton.addEventListener('click', function () {
+            searchInput.value = '';
+            statusFilter.value = '';
 
-        filterDocuments();
-    });
+            filterDocuments();
+        });
+    }
 
-    // Affichage initial
-    filterDocuments();
+    // Fonction accessible pour actualiser les filtres
+    window.filterDocuments = filterDocuments;
+
+    console.log('Filtres dynamiques initialisés.');
 });
 
 /* =========================================
@@ -469,20 +494,26 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
         // Enregistrer
+        // Enregistrer dans MySQL
+
+        // Enregistrer dans MySQL
         modal
             .querySelector('#documentForm')
-            .addEventListener('submit', function (event) {
+            .addEventListener('submit', async function (event) {
                 event.preventDefault();
 
                 const newName = modal
                     .querySelector('#documentName')
                     .value.trim();
+
                 const newCategory = modal
                     .querySelector('#documentCategory')
                     .value.trim();
+
                 const newFee = Number(
                     modal.querySelector('#documentFee').value
                 );
+
                 const newStatus = modal.querySelector('#documentStatus').value;
 
                 if (
@@ -495,73 +526,60 @@ document.addEventListener('DOMContentLoaded', function () {
                     return;
                 }
 
-                const formattedFee = newFee.toLocaleString('fr-FR');
+                const formData = new FormData();
 
-                if (isEditing) {
-                    row.cells[1].textContent = newName;
-                    row.cells[2].textContent = newCategory;
-                    row.cells[3].textContent = formattedFee;
+                formData.append('nom', newName);
+                formData.append('categorie', newCategory);
+                formData.append('frais', newFee);
+                formData.append('statut', newStatus);
 
-                    row.dataset.status = newStatus;
+                try {
+                    let url = '';
 
-                    row.cells[4].innerHTML = `
-                        <span class="status-badge ${
-                            newStatus === 'actif'
-                                ? 'status-active'
-                                : 'status-suspended'
-                        }">
-                            ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
-                        </span>
-                    `;
-                } else {
-                    const newReference = 'DOC-' + String(Date.now()).slice(-6);
+                    if (isEditing) {
+                        formData.append('id', row.dataset.id);
+                        formData.append(
+                            'reference_document',
+                            row.cells[0].textContent.trim()
+                        );
 
-                    const newRow = document.createElement('tr');
+                        url = '../../backend/documents/modifier.php';
+                    } else {
+                        const newReference =
+                            'DOC-' + String(Date.now()).slice(-6);
 
-                    newRow.dataset.status = newStatus;
+                        formData.append('reference_document', newReference);
 
-                    newRow.innerHTML = `
-                        <td>${newReference}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <span class="status-badge ${
-                                newStatus === 'actif'
-                                    ? 'status-active'
-                                    : 'status-suspended'
-                            }">
-                                ${newStatus === 'actif' ? 'Actif' : 'Désactivé'}
-                            </span>
-                        </td>
-                        <td>
-                            <button class="document-edit-button">
-                                Modifier
-                            </button>
-                        </td>
-                    `;
+                        url = '../../backend/documents/ajouter.php';
+                    }
 
-                    newRow.cells[1].textContent = newName;
-                    newRow.cells[2].textContent = newCategory;
-                    newRow.cells[3].textContent = formattedFee;
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        body: formData,
+                    });
 
-                    tbody.appendChild(newRow);
+                    const data = await response.json();
+
+                    if (!data.success) {
+                        alert(
+                            data.message || 'Erreur lors de l’enregistrement.'
+                        );
+                        return;
+                    }
+
+                    modal.remove();
+
+                    await chargerDocuments();
+
+                    alert(
+                        isEditing
+                            ? 'Document modifié avec succès dans MySQL.'
+                            : 'Document ajouté avec succès dans MySQL.'
+                    );
+                } catch (error) {
+                    console.error('Erreur :', error);
+                    alert('Impossible de contacter le serveur.');
                 }
-
-                modal.remove();
-
-                // Actualiser la recherche et les filtres
-                const searchInput = document.getElementById('searchDocument');
-
-                if (searchInput) {
-                    searchInput.dispatchEvent(new Event('input'));
-                }
-
-                alert(
-                    isEditing
-                        ? 'Document modifié avec succès.'
-                        : 'Document ajouté avec succès.'
-                );
             });
     }
 
@@ -884,78 +902,104 @@ if (passwordForm) {
 }
 
 // ========================================
-// SUPPRESSION DES DOCUMENTS
+// SUPPRESSION DES DOCUMENTS DEPUIS MYSQL
 // ========================================
 
 // ========================================
-// SUPPRESSION DES DOCUMENTS
-// ========================================
-
-// ========================================
-// SUPPRESSION DES DOCUMENTS
+// SUPPRESSION DES DOCUMENTS DEPUIS MYSQL
 // ========================================
 
 function initialiserSuppressionDocuments() {
-    // ========================================
-    // SUPPRESSION DES DOCUMENTS DEPUIS MYSQL
-    // ========================================
+    const tbody = document.getElementById('documentsBody');
 
-    document.addEventListener('click', async function (event) {
+    if (!tbody) {
+        return;
+    }
+
+    // Événement délégué : fonctionne avec les lignes dynamiques
+    tbody.addEventListener('click', async function (event) {
         const bouton = event.target.closest('.delete-document');
 
-        if (!bouton) return;
+        if (!bouton) {
+            return;
+        }
 
         event.preventDefault();
+        event.stopPropagation();
 
         const ligne = bouton.closest('tr');
 
-        if (!ligne) return;
+        if (!ligne) {
+            return;
+        }
 
-        const nomDocument = ligne.cells[1].textContent.trim();
-        const idDocument = bouton.dataset.id;
+        // Récupération des informations du document
+        const id = ligne.dataset.id;
 
-        if (
-            !confirm('Voulez-vous vraiment supprimer "' + nomDocument + '" ?')
-        ) {
+        const nomDocument = ligne.cells[1]
+            ? ligne.cells[1].textContent.trim()
+            : 'ce document';
+
+        // Vérification dans la console
+        console.log('ID envoyé pour suppression :', id);
+        console.log('Nom du document :', nomDocument);
+
+        if (!id) {
+            alert('Impossible de supprimer : identifiant introuvable.');
+            return;
+        }
+
+        // Confirmation de suppression
+        const confirmation = window.confirm(
+            'Voulez-vous vraiment supprimer le document "' + nomDocument + '" ?'
+        );
+
+        if (!confirmation) {
             return;
         }
 
         try {
-            const formulaire = new FormData();
-            formulaire.append('id', idDocument);
+            bouton.disabled = true;
+            bouton.textContent = 'Suppression...';
 
-            const reponse = await fetch(
+            const formData = new FormData();
+            formData.append('id', id);
+
+            const response = await fetch(
                 '../../backend/documents/supprimer.php',
                 {
                     method: 'POST',
-                    body: formulaire,
+                    body: formData,
                 }
             );
 
-            const resultat = await reponse.json();
+            const resultat = await response.json();
 
-            if (!resultat.success) {
-                alert(resultat.message);
-                return;
+            if (!response.ok || !resultat.success) {
+                throw new Error(
+                    resultat.message ||
+                        'Erreur lors de la suppression du document.'
+                );
             }
 
-            ligne.remove();
+            alert(resultat.message);
 
-            const compteur = document.getElementById('documentsCount');
+            // Recharge les documents depuis MySQL
+            await chargerDocuments();
+        } catch (error) {
+            console.error('Erreur de suppression :', error);
 
-            if (compteur) {
-                compteur.textContent =
-                    document.querySelectorAll('#documentsBody tr').length;
-            }
+            alert(error.message || 'Une erreur est survenue.');
 
-            alert('Document supprimé définitivement !');
-        } catch (erreur) {
-            console.error('Erreur de suppression :', erreur);
-            alert('Impossible de supprimer le document.');
+            bouton.disabled = false;
+            bouton.textContent = 'Supprimer';
         }
     });
+
+    console.log('Suppression dynamique des documents initialisée.');
 }
 
+// Initialisation unique
 if (document.readyState === 'loading') {
     document.addEventListener(
         'DOMContentLoaded',
@@ -969,96 +1013,155 @@ if (document.readyState === 'loading') {
 // CHARGEMENT DES DOCUMENTS DEPUIS MYSQL
 // ========================================
 
-function chargerDocuments() {
+async function chargerDocuments() {
+    const tableau = document.getElementById('documentsTable');
     const tbody = document.getElementById('documentsBody');
+    const compteur = document.getElementById('documentsCount');
+    const messageVide = document.getElementById('noDocumentsResult');
 
-    if (!tbody) return;
+    if (!tableau || !tbody) {
+        return;
+    }
 
-    fetch('../../backend/documents/lister.php')
-        .then((response) => response.json())
-        .then((data) => {
-            if (!data.success) {
-                alert('Erreur lors du chargement des documents.');
-                return;
-            }
+    try {
+        const response = await fetch('../../backend/documents/lister.php');
 
-            tbody.innerHTML = '';
-            data.documents.forEach((doc) => {
-                const ligne = document.createElement('tr');
+        if (!response.ok) {
+            throw new Error('Erreur HTTP : ' + response.status);
+        }
 
-                ligne.innerHTML = `
-                    <td>${doc.reference_document}</td>
-                    <td>${doc.nom}</td>
-                    <td>${doc.categorie}</td>
-                    <td>${Number(doc.frais).toLocaleString('fr-FR')} FC</td>
-                    <td>
-                        <span class="status-badge ${doc.statut}">
-                            ${doc.statut}
-                        </span>
-                    </td>
-                    <td>
-                       <button
-    type="button"
-    class="document-edit-button"
-    data-id="${doc.id}"
->
-    Modifier
-</button>
-                        <button class="delete-document" data-id="${doc.id}">
-                            Supprimer
-                        </button>
-                    </td>
-                `;
+        const data = await response.json();
 
-                tbody.appendChild(ligne);
-            });
+        if (!data.success || !Array.isArray(data.documents)) {
+            throw new Error('Les données reçues sont incorrectes.');
+        }
 
-            const compteur = document.getElementById('documentsCount');
+        actualiserStatistiquesDocuments(data.documents);
+        // Vider le tableau avant de le remplir
+        tbody.innerHTML = '';
 
-            if (compteur) {
-                compteur.textContent = data.documents.length;
-            }
+        // Ajouter chaque document reçu depuis MySQL
+        data.documents.forEach(function (doc) {
+            const ligne = document.createElement('tr');
 
-            console.log('Documents chargés depuis MySQL.');
-        })
-        .catch((error) => {
-            console.error('Erreur :', error);
-            alert('Impossible de charger les documents.');
+            // Vérifier que l'identifiant est valide
+            ligne.dataset.id = String(doc.id);
+            ligne.dataset.status = doc.statut;
+
+            ligne.innerHTML = `
+                <td>${doc.reference_document}</td>
+                <td>${doc.nom}</td>
+                <td>${doc.categorie}</td>
+                <td>${Number(doc.frais).toLocaleString('fr-FR')}</td>
+
+                <td>
+                    <span class="status-badge ${
+                        doc.statut === 'actif'
+                            ? 'status-active'
+                            : 'status-suspended'
+                    }">
+                        ${doc.statut === 'actif' ? 'Actif' : 'Désactivé'}
+                    </span>
+                </td>
+
+                <td>
+                    <button
+                        type="button"
+                        class="document-edit-button">
+                        Modifier
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-document">
+                        Supprimer
+                    </button>
+                </td>
+            `;
+
+            // Ajouter la ligne au tableau
+            tbody.appendChild(ligne);
+
+            // Vérification de l'identifiant en console
+            console.log(
+                'Document affiché :',
+                doc.nom,
+                '| ID MySQL :',
+                ligne.dataset.id
+            );
         });
+
+        // Actualiser le compteur
+        if (compteur) {
+            compteur.textContent = data.documents.length;
+        }
+
+        // Afficher le message si aucun document
+        if (messageVide) {
+            messageVide.hidden = data.documents.length > 0;
+        }
+
+        console.log('Documents chargés avec succès :', data.documents.length);
+        if (typeof window.filterDocuments === 'function') {
+            window.filterDocuments();
+        }
+    } catch (error) {
+        console.error('Erreur de chargement des documents :', error);
+
+        if (messageVide) {
+            messageVide.hidden = false;
+            messageVide.textContent =
+                'Erreur lors du chargement des documents.';
+        }
+    }
 }
 
-document.addEventListener('DOMContentLoaded', chargerDocuments);
+// ========================================
+// INITIALISATION DU CHARGEMENT
+// ========================================
 
-// ==========================================
-// MODIFIER UN DOCUMENT ADMINISTRATIF
-// ==========================================
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', chargerDocuments);
+} else {
+    chargerDocuments();
+}
 
-document.addEventListener('click', function (event) {
-    const bouton = event.target.closest('.document-edit-button');
-
-    if (!bouton) return;
-
-    const ligne = bouton.closest('tr');
-    const modal = document.getElementById('editDocumentModal');
-
-    if (!ligne || !modal) return;
-
-    document.getElementById('editDocumentId').value = bouton.dataset.id;
-
-    document.getElementById('editDocumentReference').value =
-        ligne.cells[0].textContent.trim();
-
-    document.getElementById('editDocumentName').value =
-        ligne.cells[1].textContent.trim();
-
-    document.getElementById('editDocumentCategory').value =
-        ligne.cells[2].textContent.trim();
-
-    document.getElementById('editDocumentFees').value =
-        ligne.cells[3].textContent.replace(/[^\d,.-]/g, '').replace(',', '.');
-
-    document.getElementById('editDocumentStatus').value =
-        ligne.cells[4].textContent.trim().toLowerCase();
-
-    modal.hidden = false;
+document.addEventListener('DOMContentLoaded', function () {
+    initialiserSuppressionDocuments();
 });
+
+// ========================================
+// STATISTIQUES DYNAMIQUES DES DOCUMENTS
+// ========================================
+
+function actualiserStatistiquesDocuments(documents) {
+    const totalElement = document.getElementById('statTotalDocuments');
+    const actifsElement = document.getElementById('statDocumentsActifs');
+    const desactivesElement = document.getElementById(
+        'statDocumentsDesactives'
+    );
+
+    if (!totalElement || !actifsElement || !desactivesElement) {
+        return;
+    }
+
+    const total = documents.length;
+
+    const actifs = documents.filter(function (doc) {
+        return doc.statut === 'actif';
+    }).length;
+
+    const desactives = documents.filter(function (doc) {
+        return doc.statut === 'desactive';
+    }).length;
+
+    totalElement.textContent = total;
+    actifsElement.textContent = actifs;
+    desactivesElement.textContent = desactives;
+
+    console.log('Statistiques actualisées :', {
+        total: total,
+        actifs: actifs,
+        desactives: desactives,
+    });
+}

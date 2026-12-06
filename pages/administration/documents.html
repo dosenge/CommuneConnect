@@ -83,11 +83,13 @@
 
                 <section class="admin-content">
                     <!-- Statistiques -->
+
+                    <!-- Statistiques dynamiques -->
                     <div class="admin-stats-grid">
                         <div class="admin-stat-card">
                             <div>
                                 <p>Documents disponibles</p>
-                                <h3>06</h3>
+                                <h3 id="statTotalDocuments">0</h3>
                             </div>
                             <span class="stat-icon">📄</span>
                         </div>
@@ -95,7 +97,7 @@
                         <div class="admin-stat-card">
                             <div>
                                 <p>Documents actifs</p>
-                                <h3>05</h3>
+                                <h3 id="statDocumentsActifs">0</h3>
                             </div>
                             <span class="stat-icon">✅</span>
                         </div>
@@ -103,7 +105,7 @@
                         <div class="admin-stat-card">
                             <div>
                                 <p>Documents désactivés</p>
-                                <h3>01</h3>
+                                <h3 id="statDocumentsDesactives">0</h3>
                             </div>
                             <span class="stat-icon">⏸️</span>
                         </div>
@@ -146,79 +148,7 @@
                     </div>
 
                     <!-- FORMULAIRE DE MODIFICATION -->
-                    <div id="editDocumentModal" class="document-modal" hidden>
-                        <div class="document-modal-content">
-                            <h2>Modifier un document administratif</h2>
 
-                            <form id="editDocumentForm">
-                                <input
-                                    type="hidden"
-                                    id="editDocumentId"
-                                    name="id"
-                                />
-
-                                <label for="editDocumentReference"
-                                    >Référence</label
-                                >
-                                <input
-                                    type="text"
-                                    id="editDocumentReference"
-                                    name="reference_document"
-                                    required
-                                />
-
-                                <label for="editDocumentName"
-                                    >Nom du document</label
-                                >
-                                <input
-                                    type="text"
-                                    id="editDocumentName"
-                                    name="nom"
-                                    required
-                                />
-
-                                <label for="editDocumentCategory"
-                                    >Catégorie</label
-                                >
-                                <input
-                                    type="text"
-                                    id="editDocumentCategory"
-                                    name="categorie"
-                                    required
-                                />
-
-                                <label for="editDocumentFees">Frais (FC)</label>
-                                <input
-                                    type="number"
-                                    id="editDocumentFees"
-                                    name="frais"
-                                    min="0"
-                                    step="0.01"
-                                    required
-                                />
-
-                                <label for="editDocumentStatus">Statut</label>
-                                <select
-                                    id="editDocumentStatus"
-                                    name="statut"
-                                    required
-                                >
-                                    <option value="actif">Actif</option>
-                                    <option value="desactive">Désactivé</option>
-                                </select>
-
-                                <div class="document-modal-actions">
-                                    <button type="submit">Enregistrer</button>
-                                    <button
-                                        type="button"
-                                        id="cancelEditDocument"
-                                    >
-                                        Annuler
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
                     <!-- Tableau des documents -->
                     <div class="admin-table-container">
                         <table class="admin-table" id="documentsTable">
