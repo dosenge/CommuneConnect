@@ -6,7 +6,6 @@
 
         <title>Détails de la demande | KinCommune</title>
 
-        <link rel="stylesheet" href="../../css/style.css" />
         <link rel="stylesheet" href="../../css/pages/admin.css" />
     </head>
 
@@ -115,12 +114,13 @@
                 <!-- EN-TETE DEMANDE -->
                 <div class="admin-detail-heading">
                     <div>
-                        <h2>Demande CC-2026-001</h2>
-
-                        <p>Soumise le 20 novembre 2026</p>
+                        <h2 id="detailReference">Chargement...</h2>
+                        <p id="detailDate">Chargement...</p>
                     </div>
 
-                    <span class="status-badge pending"> En attente </span>
+                    <span class="status-badge pending" id="detailStatut">
+                        Chargement...
+                    </span>
                 </div>
 
                 <!-- INFORMATIONS PRINCIPALES -->
@@ -135,10 +135,12 @@
                         </div>
 
                         <div class="admin-citizen-profile">
-                            <div class="admin-citizen-avatar">JM</div>
+                            <div class="admin-citizen-avatar" id="detailAvatar">
+                                CC
+                            </div>
 
                             <div>
-                                <h3>Jean Mukendi</h3>
+                                <h3 id="detailNomCitoyen">Chargement...</h3>
                                 <p>Citoyen</p>
                             </div>
                         </div>
@@ -146,27 +148,42 @@
                         <div class="admin-detail-list">
                             <div class="admin-detail-item">
                                 <span>Nom complet</span>
-                                <strong>Jean Mukendi</strong>
+                                <strong id="detailNomComplet">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Adresse e-mail</span>
-                                <strong>jean.mukendi@email.com</strong>
+                                <strong id="detailEmail">Chargement...</strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Téléphone</span>
-                                <strong>+243 812 345 678</strong>
+                                <strong id="detailTelephone">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
-                                <span>Commune</span>
-                                <strong>Gombe</strong>
+                                <span>Commune (ID)</span>
+                                <strong id="detailCommune"
+                                    >Chargement...</strong
+                                >
+                            </div>
+
+                            <div class="admin-detail-item">
+                                <span>Quartier</span>
+                                <strong id="detailQuartier">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Adresse</span>
-                                <strong>Kinshasa, Gombe</strong>
+                                <strong id="detailAdresse"
+                                    >Chargement...</strong
+                                >
                             </div>
                         </div>
                     </div>
@@ -183,37 +200,56 @@
                         <div class="admin-detail-list">
                             <div class="admin-detail-item">
                                 <span>Référence</span>
-                                <strong>CC-2026-001</strong>
+                                <strong id="detailReferenceDocument">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Document demandé</span>
-                                <strong>Attestation de résidence</strong>
+                                <strong id="detailNomDocument">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Date de soumission</span>
-                                <strong>20 novembre 2026</strong>
+                                <strong id="detailDateDocument">
+                                    Chargement...
+                                </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Statut actuel</span>
                                 <strong>
-                                    <span class="status-badge pending">
-                                        En attente
+                                    <span
+                                        class="status-badge pending"
+                                        id="detailStatutDocument"
+                                    >
+                                        Chargement...
                                     </span>
                                 </strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>Frais administratifs</span>
-                                <strong>15 000 FC</strong>
+                                <strong id="detailFrais">Chargement...</strong>
                             </div>
 
                             <div class="admin-detail-item">
                                 <span>État du paiement</span>
-                                <strong class="payment-status unpaid">
-                                    Non payé
+                                <strong
+                                    class="payment-status unpaid"
+                                    id="detailPaiement"
+                                >
+                                    Non renseigné
+                                </strong>
+                            </div>
+
+                            <div class="admin-detail-item">
+                                <span>Décision de l'administrateur</span>
+                                <strong id="detailCommentaireAdmin">
+                                    Aucun commentaire pour le moment.
                                 </strong>
                             </div>
                         </div>
@@ -230,11 +266,7 @@
                     </div>
 
                     <div class="admin-request-reason">
-                        <p>
-                            Je sollicite une attestation de résidence dans le
-                            cadre de mes démarches administratives et
-                            professionnelles.
-                        </p>
+                        <p id="detailMotif">Chargement...</p>
                     </div>
                 </div>
 
@@ -248,86 +280,43 @@
                     </div>
 
                     <div class="admin-document-list">
-                        <div class="admin-document-item">
-                            <div class="admin-document-icon">📄</div>
-
-                            <div class="admin-document-info">
-                                <strong>Carte d'identité</strong>
-                                <span>PDF · 1,2 Mo</span>
-                            </div>
-
-                            <a href="#" class="admin-document-button">
-                                Visualiser
-                            </a>
-                        </div>
-
-                        <div class="admin-document-item">
-                            <div class="admin-document-icon">📄</div>
-
-                            <div class="admin-document-info">
-                                <strong>Justificatif de domicile</strong>
-                                <span>PDF · 850 Ko</span>
-                            </div>
-
-                            <a href="#" class="admin-document-button">
-                                Visualiser
-                            </a>
-                        </div>
+                        <p>
+                            La liste des pièces justificatives sera affichée
+                            lorsque leur gestion sera connectée à la base de
+                            données.
+                        </p>
                     </div>
                 </div>
 
-                <!-- HISTORIQUE -->
+                <!-- HISTORIQUE DE LA DEMANDE -->
                 <div class="admin-section">
                     <div class="admin-section-header">
                         <div>
                             <h2>Historique de la demande</h2>
-                            <p>Suivi des différentes étapes</p>
+                            <p>Historique réel des changements de statut</p>
                         </div>
                     </div>
 
-                    <div class="admin-timeline">
-                        <div class="admin-timeline-item completed">
-                            <div class="admin-timeline-marker"></div>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Ancien statut</th>
+                                    <th>Nouveau statut</th>
+                                    <th>Commentaire</th>
+                                    <th>Administrateur</th>
+                                    <th>Date de l'action</th>
+                                </tr>
+                            </thead>
 
-                            <div class="admin-timeline-content">
-                                <strong>Demande soumise</strong>
-                                <p>Le citoyen a envoyé sa demande.</p>
-                                <span>20 novembre 2026 · 09:15</span>
-                            </div>
-                        </div>
-
-                        <div class="admin-timeline-item current">
-                            <div class="admin-timeline-marker"></div>
-
-                            <div class="admin-timeline-content">
-                                <strong>En attente de vérification</strong>
-                                <p>
-                                    La demande attend l'examen de
-                                    l'administration.
-                                </p>
-                                <span>20 novembre 2026 · 09:15</span>
-                            </div>
-                        </div>
-
-                        <div class="admin-timeline-item">
-                            <div class="admin-timeline-marker"></div>
-
-                            <div class="admin-timeline-content">
-                                <strong>Décision administrative</strong>
-                                <p>En attente de validation ou de rejet.</p>
-                            </div>
-                        </div>
-
-                        <div class="admin-timeline-item">
-                            <div class="admin-timeline-marker"></div>
-
-                            <div class="admin-timeline-content">
-                                <strong>Document délivré</strong>
-                                <p>
-                                    Cette étape sera complétée après validation.
-                                </p>
-                            </div>
-                        </div>
+                            <tbody id="tableHistoriqueDemandes">
+                                <tr>
+                                    <td colspan="5">
+                                        Chargement de l'historique...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 

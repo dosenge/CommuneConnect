@@ -1,7 +1,7 @@
 /* ==========================================
    GESTION DES DEMANDES - RECHERCHE ET FILTRES
 ========================================== */
-
+console.log('ADMIN.JS EST BIEN CHARGÉ');
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchDemande');
     const filterStatut = document.getElementById('filterStatut');
@@ -242,29 +242,95 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ==========================================
-       EXECUTER L'ACTION
-    ========================================== */
 
-    function executerAction() {
+/* ==========================================
+   EXECUTER L'ACTION ET ENREGISTRER DANS MYSQL
+========================================== */
+
+    async function executerAction() {
         if (!actionEnCours) {
             return;
         }
 
-        if (actionEnCours === 'processing') {
-            modifierStatut('En traitement', 'processing');
+        const params = new URLSearchParams(window.location.search);
+        const idDemande = params.get('id');
 
-            afficherToast('La demande est maintenant en traitement.');
-        } else if (actionEnCours === 'approve') {
-            modifierStatut('Approuvée', 'approved');
-
-            afficherToast('La demande a été approuvée avec succès.');
-        } else if (actionEnCours === 'reject') {
-            modifierStatut('Rejetée', 'rejected');
-
-            afficherToast('La demande a été rejetée.');
+        if (!idDemande) {
+            afficherToast('Identifiant de demande introuvable.');
+            fermerConfirmation();
+            return;
         }
 
-        fermerConfirmation();
+        let nouveauStatut = '';
+        let classeStatut = '';
+        let messageSucces = '';
+
+        if (actionEnCours === 'processing') {
+            nouveauStatut = 'en_traitement';
+            classeStatut = 'processing';
+            messageSucces = 'La demande est maintenant en traitement.';
+        } else if (actionEnCours === 'approve') {
+            nouveauStatut = 'approuvee';
+            classeStatut = 'approved';
+            messageSucces = 'La demande a été approuvée avec succès.';
+        } else if (actionEnCours === 'reject') {
+            nouveauStatut = 'rejetee';
+            classeStatut = 'rejected';
+            messageSucces = 'La demande a été rejetée.';
+        }
+
+        const commentaire = commentInput.value.trim();
+
+        const formData = new FormData();
+        formData.append('id', idDemande);
+        formData.append('statut', nouveauStatut);
+        formData.append('commentaire', commentaire);
+
+        try {
+            confirmAction.disabled = true;
+            confirmAction.textContent = 'Enregistrement...';
+
+            const response = await fetch(
+                '../../backend/demandes/modifier-statut.php',
+                {
+                    method: 'POST',
+                    body: formData,
+                }
+            );
+
+            const resultat = await response.json();
+
+            if (!response.ok || !resultat.success) {
+                throw new Error(
+                    resultat.message || 'Erreur lors de la modification.'
+                );
+            }
+
+            // Mettre à jour l'affichage seulement après succès MySQL
+            modifierStatut(
+                nouveauStatut === 'en_traitement'
+                    ? 'En traitement'
+                    : nouveauStatut === 'approuvee'
+                      ? 'Approuvée'
+                      : 'Rejetée',
+                classeStatut
+            );
+
+            afficherToast(messageSucces);
+
+            // Actualiser l'historique depuis MySQL
+            await chargerHistoriqueDemande(idDemande);
+
+            fermerConfirmation();
+        } catch (error) {
+            console.error('Erreur de modification du statut :', error);
+            afficherToast(
+                error.message || 'Impossible de contacter le serveur.'
+            );
+        } finally {
+            confirmAction.disabled = false;
+            confirmAction.textContent = 'Confirmer';
+        }
     }
 
     /* ==========================================
@@ -1165,3 +1231,451 @@ function actualiserStatistiquesDocuments(documents) {
         desactives: desactives,
     });
 }
+
+// ==========================================
+// COMMUNECONNECT
+// GESTION DES DEMANDES - CHARGEMENT MYSQL
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+    chargerDemandes();
+});
+
+async function chargerDemandes() {
+    const tbody = document.getElementById('demandesBody');
+
+    if (!tbody) return;
+
+    try {
+        const response = await fetch('../../backend/demandes/lister.php');
+        const resultat = await response.json();
+
+        if (!resultat.success) {
+            throw new Error(resultat.message);
+        }
+
+        tbody.innerHTML = '';
+
+        resultat.demandes.forEach(function (demande) {
+            const ligne = document.createElement('tr');
+
+            const nomCitoyen = [demande.nom, demande.postnom, demande.prenom]
+                .filter(Boolean)
+                .join(' ');
+
+            const statuts = {
+                en_attente: 'En attente',
+                en_traitement: 'En traitement',
+                approuvee: 'Approuvée',
+                rejetee: 'Rejetée',
+            };
+
+            const statutAffiche = statuts[demande.statut] || demande.statut;
+
+            console.log('Statut reçu de PHP :', JSON.stringify(demande.statut));
+            console.log('Statut affiché :', statutAffiche);
+
+            ligne.innerHTML = `
+    <td>${demande.reference}</td>
+    <td>${nomCitoyen}</td>
+    <td>${demande.nom_document}</td>
+    <td>${demande.date_demande}</td>
+    <td>${statutAffiche}</td>
+    <td>
+        <a href="details-demande.html?id=${demande.id}"
+           class="btn btn-primary">
+            Consulter
+        </a>
+        
+    </td>
+`;
+
+            tbody.appendChild(ligne);
+        });
+
+        actualiserStatistiquesDemandes(resultat.demandes);
+
+        const compteur = document.getElementById('demandesCount');
+
+        if (compteur) {
+            compteur.textContent = resultat.demandes.length;
+        }
+    } catch (error) {
+        console.error('Erreur chargement demandes :', error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Impossible de charger les demandes.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ==========================================
+// STATISTIQUES DES DEMANDES
+// ==========================================
+
+function actualiserStatistiquesDemandes(demandes) {
+    const total = demandes.length;
+
+    const attente = demandes.filter((d) => d.statut === 'en_attente').length;
+
+    const approuvees = demandes.filter((d) => d.statut === 'approuvee').length;
+
+    const rejetees = demandes.filter((d) => d.statut === 'rejetee').length;
+
+    const statTotal = document.getElementById('statTotalDemandes');
+    const statAttente = document.getElementById('statDemandesAttente');
+    const statApprouvees = document.getElementById('statDemandesApprouvees');
+    const statRejetees = document.getElementById('statDemandesRejetees');
+
+    if (statTotal) statTotal.textContent = total;
+    if (statAttente) statAttente.textContent = attente;
+    if (statApprouvees) statApprouvees.textContent = approuvees;
+    if (statRejetees) statRejetees.textContent = rejetees;
+}
+
+// COMMUNECONNECT
+// CHARGEMENT DES DETAILS D'UNE DEMANDE
+
+/* ==========================================
+   HISTORIQUE DES DEMANDES - MYSQL
+========================================== */
+
+async function chargerHistoriqueDemande(idDemande) {
+    const tbody = document.getElementById('tableHistoriqueDemandes');
+
+    if (!tbody) {
+        return;
+    }
+
+    // Afficher le chargement
+    tbody.innerHTML = '';
+
+    const ligneChargement = document.createElement('tr');
+    const celluleChargement = document.createElement('td');
+
+    celluleChargement.colSpan = 5;
+    celluleChargement.textContent = "Chargement de l'historique...";
+
+    ligneChargement.appendChild(celluleChargement);
+    tbody.appendChild(ligneChargement);
+
+    // Traduction des statuts
+    const statuts = {
+        en_attente: 'En attente',
+        en_traitement: 'En traitement',
+        approuvee: 'Approuvée',
+        rejetee: 'Rejetée',
+    };
+
+    try {
+        const response = await fetch(
+            `../../backend/demandes/historique.php?id=${encodeURIComponent(idDemande)}`
+        );
+
+        const resultat = await response.json();
+
+        if (!response.ok || !resultat.success) {
+            throw new Error(
+                resultat.message || "Impossible de récupérer l'historique."
+            );
+        }
+
+        tbody.innerHTML = '';
+
+        // Vérifier si l'historique est vide
+        if (
+            !Array.isArray(resultat.historique) ||
+            resultat.historique.length === 0
+        ) {
+            const ligne = document.createElement('tr');
+            const cellule = document.createElement('td');
+
+            cellule.colSpan = 5;
+            cellule.textContent =
+                'Aucune modification enregistrée pour le moment.';
+
+            ligne.appendChild(cellule);
+            tbody.appendChild(ligne);
+
+            return;
+        }
+
+        // Afficher chaque action enregistrée
+        resultat.historique.forEach(function (action) {
+            const ligne = document.createElement('tr');
+
+            const ancienStatut =
+                statuts[action.ancien_statut] ||
+                action.ancien_statut ||
+                'Création de la demande';
+
+            const nouveauStatut =
+                statuts[action.nouveau_statut] ||
+                action.nouveau_statut ||
+                'Non renseigné';
+
+            const commentaire = action.commentaire || 'Aucun commentaire';
+
+            const administrateur =
+                action.administrateur_id !== null
+                    ? 'Administrateur #' + action.administrateur_id
+                    : 'Non identifié';
+
+            // Formater la date
+            let dateFormatee = 'Date non renseignée';
+
+            if (action.date_action) {
+                const date = new Date(action.date_action.replace(' ', 'T'));
+
+                if (!isNaN(date.getTime())) {
+                    dateFormatee = date.toLocaleString('fr-FR', {
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                    });
+                }
+            }
+
+            // Créer les cellules
+            const valeurs = [
+                ancienStatut,
+                nouveauStatut,
+                commentaire,
+                administrateur,
+                dateFormatee,
+            ];
+
+            valeurs.forEach(function (valeur) {
+                const cellule = document.createElement('td');
+                cellule.textContent = valeur;
+                ligne.appendChild(cellule);
+            });
+
+            tbody.appendChild(ligne);
+        });
+
+        console.log('Historique chargé avec succès :', resultat.historique);
+    } catch (error) {
+        console.error("Erreur de chargement de l'historique :", error);
+
+        tbody.innerHTML = '';
+
+        const ligne = document.createElement('tr');
+        const cellule = document.createElement('td');
+
+        cellule.colSpan = 5;
+        cellule.textContent =
+            error.message || "Erreur lors du chargement de l'historique.";
+
+        ligne.appendChild(cellule);
+        tbody.appendChild(ligne);
+    }
+}
+// ==========================================
+
+async function chargerDetailsDemande() {
+    const params = new URLSearchParams(window.location.search);
+    const idDemande = params.get('id');
+
+    if (!idDemande) {
+        afficherErreurDetails('Aucun identifiant de demande fourni.');
+        return;
+    }
+
+    try {
+        console.log('Chargement de la demande ID :', idDemande);
+
+        const response = await fetch(
+            `../../backend/demandes/details.php?id=${encodeURIComponent(idDemande)}`
+        );
+
+        if (!response.ok) {
+            throw new Error('Erreur HTTP : ' + response.status);
+        }
+
+        const resultat = await response.json();
+
+        if (!resultat.success || !resultat.demande) {
+            throw new Error(
+                resultat.message ||
+                    'Demande introuvable dans la base de données.'
+            );
+        }
+
+        const demande = resultat.demande;
+
+        console.log('Demande reçue depuis PHP :', demande);
+
+        // NOM COMPLET DU CITOYEN
+        const nomComplet = [demande.nom, demande.postnom, demande.prenom]
+            .filter(Boolean)
+            .join(' ');
+
+        // STATUTS
+        const statuts = {
+            en_attente: 'En attente',
+            en_traitement: 'En traitement',
+            approuvee: 'Approuvée',
+            rejetee: 'Rejetée',
+        };
+
+        const classesStatut = {
+            en_attente: 'pending',
+            en_traitement: 'processing',
+            approuvee: 'approved',
+            rejetee: 'rejected',
+        };
+
+        const statutTexte = statuts[demande.statut] || demande.statut;
+
+        const classeStatut = classesStatut[demande.statut] || 'pending';
+
+        // DATE
+        let dateFormatee = 'Date non renseignée';
+
+        if (demande.date_demande) {
+            const dateDemande = new Date(
+                demande.date_demande.replace(' ', 'T')
+            );
+
+            if (!isNaN(dateDemande.getTime())) {
+                dateFormatee = dateDemande.toLocaleString('fr-FR', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                });
+            }
+        }
+
+        // FRAIS
+        const frais = Number(demande.frais || 0).toLocaleString('fr-FR');
+
+        // FONCTION POUR REMPLIR UN ELEMENT HTML
+        function afficherValeur(id, valeur) {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = valeur || 'Non renseigné';
+            }
+        }
+
+        // EN-TETE
+        afficherValeur('detailReference', demande.reference);
+
+        afficherValeur('detailDate', 'Soumise le ' + dateFormatee);
+
+        // STATUT PRINCIPAL
+        const badgePrincipal = document.getElementById('detailStatut');
+
+        if (badgePrincipal) {
+            badgePrincipal.textContent = statutTexte;
+            badgePrincipal.className = 'status-badge ' + classeStatut;
+        }
+
+        // INFORMATIONS CITOYEN
+        afficherValeur('detailNomCitoyen', nomComplet);
+        afficherValeur('detailNomComplet', nomComplet);
+        afficherValeur('detailEmail', demande.email);
+        afficherValeur('detailTelephone', demande.telephone);
+
+        afficherValeur(
+            'detailCommune',
+            demande.commune_id ? 'ID ' + demande.commune_id : ''
+        );
+
+        afficherValeur('detailQuartier', demande.quartier);
+        afficherValeur('detailAdresse', demande.adresse);
+
+        // AVATAR
+        const avatar = document.getElementById('detailAvatar');
+
+        if (avatar) {
+            avatar.textContent =
+                (demande.nom ? demande.nom.charAt(0) : '') +
+                (demande.prenom ? demande.prenom.charAt(0) : '');
+        }
+
+        // INFORMATIONS DEMANDE
+        afficherValeur('detailReferenceDocument', demande.reference);
+        afficherValeur('detailNomDocument', demande.nom_document);
+        afficherValeur('detailDateDocument', dateFormatee);
+
+        // STATUT DANS LES DETAILS
+        const badgeDocument = document.getElementById('detailStatutDocument');
+
+        if (badgeDocument) {
+            badgeDocument.textContent = statutTexte;
+            badgeDocument.className = 'status-badge ' + classeStatut;
+        }
+
+        afficherValeur('detailFrais', frais + ' FC');
+
+        // MOTIF DE LA DEMANDE
+        afficherValeur('detailMotif', demande.motif);
+
+        // COMMENTAIRE DE L'ADMINISTRATEUR
+        afficherValeur(
+            'detailCommentaireAdmin',
+            demande.commentaire_admin || 'Aucun commentaire pour le moment.'
+        );
+
+        // HISTORIQUE
+        afficherValeur('detailHistoriqueDate', dateFormatee);
+
+        // PAIEMENT
+        // PAIEMENT
+        afficherValeur('detailPaiement', 'Non renseigné');
+
+        // CHARGER L'HISTORIQUE DE LA DEMANDE
+        await chargerHistoriqueDemande(idDemande);
+
+        console.log('Les détails de la demande sont affichés.');
+    } catch (error) {
+        console.error('Erreur chargement détails :', error);
+
+        afficherErreurDetails(
+            error.message || 'Impossible de charger les détails de la demande.'
+        );
+    }
+}
+
+// ==========================================
+// AFFICHAGE DES ERREURS
+// ==========================================
+
+function afficherErreurDetails(message) {
+    const reference = document.getElementById('detailReference');
+
+    if (reference) {
+        reference.textContent = 'Erreur de chargement';
+    }
+
+    const date = document.getElementById('detailDate');
+
+    if (date) {
+        date.textContent = message;
+    }
+
+    const nom = document.getElementById('detailNomCitoyen');
+
+    if (nom) {
+        nom.textContent = 'Informations indisponibles';
+    }
+}
+
+// ==========================================
+// INITIALISATION
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.pathname.includes('details-demande.html')) {
+        chargerDetailsDemande();
+    }
+});

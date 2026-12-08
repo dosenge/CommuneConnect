@@ -6,7 +6,6 @@
 
         <title>Gestion des demandes | KinCommune</title>
 
-        <link rel="stylesheet" href="../../css/style.css" />
         <link rel="stylesheet" href="../../css/pages/admin.css" />
     </head>
 
@@ -14,7 +13,7 @@
         <!-- SIDEBAR -->
         <aside class="admin-sidebar">
             <div class="admin-logo">
-                <div class="admin-logo-icon">CC</div>
+                <div class="admin-logo-icon">KC</div>
 
                 <div class="admin-logo-text">
                     <h2>KinCommune</h2>
@@ -238,7 +237,8 @@
                                 </tr>
                             </thead>
 
-                            <tbody>
+                            <tbody id="demandesBody">
+                                <!-- Les demandes seront chargées depuis la base de données -->
                                 <tr
                                     data-statut="En attente"
                                     data-document="Attestation de résidence"
