@@ -91,11 +91,13 @@ if (loginForm) {
             if (resultat.success) {
                 afficherMessage(resultat.message, 'success');
 
-                // Redirection vers le tableau de bord citoyen
-
-                window.location.href = '../citoyen/tableau-de-bord.html';
-            } else {
-                afficherMessage(resultat.message, 'error');
+                // Redirection selon le rôle de l'utilisateur
+                if (resultat.role === 'administrateur') {
+                    window.location.href =
+                        '../administration/tableau-de-bord.html';
+                } else {
+                    window.location.href = '../citoyen/tableau-de-bord.html';
+                }
             }
         } catch (erreur) {
             console.error('Erreur :', erreur);

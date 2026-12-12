@@ -454,39 +454,22 @@ uploadArea.addEventListener('drop', function (event) {
 });
 
 // ==========================================
-// 18. CONFIRMATION FINALE
-// ==========================================
-
-// ==========================================
-// 18. CONFIRMATION FINALE
+// 18. CONFIRMATION ET ENREGISTREMENT RÉEL
 // ==========================================
 
 const successOverlay = document.getElementById('successOverlay');
-
 const requestReference = document.getElementById('requestReference');
-
 const successDocument = document.getElementById('successDocument');
-
 const successCommune = document.getElementById('successCommune');
-
 const successPrice = document.getElementById('successPrice');
-
 const copyReferenceButton = document.getElementById('copyReference');
 
-function generateReference() {
-    const year = new Date().getFullYear();
-
-    const randomNumber = Math.floor(100000 + Math.random() * 900000);
-
-    return 'CC-KIN-' + year + '-' + randomNumber;
-}
-
-requestForm.addEventListener('submit', function (event) {
+requestForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
+    // Vérifier les informations
     if (!validateStep1()) {
         showStep(1);
-
         return;
     }
 
@@ -497,6 +480,7 @@ requestForm.addEventListener('submit', function (event) {
 
     const price = documentPrices[documentSelect.value] || 0;
 
+    // Demander confirmation au citoyen
     const confirmationMessage =
         'Confirmez-vous votre demande ?\n\n' +
         'Commune : ' +
@@ -512,25 +496,64 @@ requestForm.addEventListener('submit', function (event) {
         return;
     }
 
-    // Génération de la référence
+    // Empêcher les doubles soumissions
+    confirmRequestButton.disabled = true;
+    confirmRequestButton.textContent = 'Envoi en cours...';
 
-    const reference = generateReference();
+    try {
+        // Préparer les données du formulaire
+        const formData = new FormData(requestForm);
 
-    // Remplir les informations
+        // Ajouter les fichiers sélectionnés
+        selectedFiles.forEach(function (file) {
+            formData.append('supportingDocuments[]', file);
+        });
 
-    requestReference.textContent = reference;
+        // Envoyer au backend PHP
+        const response = await fetch(
+            '../../backend/demandes/creer-demande.php',
+            {
+                method: 'POST',
+                body: formData,
+            }
+        );
 
-    successDocument.textContent = documentName;
+        // Lire la réponse du serveur
+        const result = await response.json();
 
-    successCommune.textContent = communeName;
+        // Vérifier le résultat
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Erreur lors de l’enregistrement.'
+            );
+        }
 
-    successPrice.textContent = formatPrice(price);
+        // Afficher la vraie référence créée par PHP
+        requestReference.textContent = result.reference;
 
-    // Afficher la confirmation
+        // Afficher les informations de confirmation
+        successDocument.textContent = documentName;
+        successCommune.textContent = communeName;
+        successPrice.textContent = formatPrice(price);
 
-    successOverlay.classList.add('active');
+        // Afficher la fenêtre de succès
+        successOverlay.classList.add('active');
 
-    document.body.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+
+        console.log('Demande enregistrée avec succès :', result);
+    } catch (error) {
+        console.error('Erreur de soumission :', error);
+
+        alert(
+            error.message ||
+                'Impossible d’enregistrer votre demande. Vérifiez votre connexion.'
+        );
+    } finally {
+        // Réactiver le bouton
+        confirmRequestButton.disabled = false;
+        confirmRequestButton.textContent = 'Confirmer la demande';
+    }
 });
 
 // ==========================================
